@@ -1,0 +1,11 @@
+# sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editor
+.vscode/
+.idea/
+
+# backups exportados pelo app (podem ter dados de alunos)
+tcrun-backup-*.json

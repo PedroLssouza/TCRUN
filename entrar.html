@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · TCRUN</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="s-topo">
+  <a class="s-marca" href="index.html" aria-label="TCRUN, página inicial">
+    <span class="s-cubo"><img src="img/tcrun-cubo.png" alt=""></span>
+    <img class="s-nome" src="img/tcrun-wordmark.png" alt="TCRUN · Performance e Saúde">
+  </a>
+  <div class="s-acoes"><a class="btn" href="index.html#planos">Ver planos</a></div>
+</header>
+
+<main class="s-pagina">
+  <div class="s-entrar">
+    <div class="s-lado">
+      <div class="s-cubo"><img src="img/tcrun-cubo.png" alt=""></div>
+      <p>Seu treino está esperando.</p>
+    </div>
+    <div class="s-caixa">
+      <form class="form-col" id="form-entrar" novalidate>
+        <div>
+          <h1>Entrar na <span class="destaque">TCRUN</span></h1>
+          <p class="mudo">Alunos, treinadores e administração usam o mesmo acesso.</p>
+        </div>
+        <div class="caixa-erro" id="erro" role="alert" hidden></div>
+        <label class="campo"><span>E-mail</span><input class="entrada" type="email" name="email" autocomplete="username" required></label>
+        <label class="campo"><span>Senha</span><input class="entrada" type="password" name="senha" autocomplete="current-password" required></label>
+        <button class="btn pri lg largo" type="submit">Entrar</button>
+        <div class="linha-acoes">
+          <button type="button" class="lnk" id="esqueci">Esqueci a senha</button>
+          <a class="lnk" href="index.html#planos">Ainda não é aluno? Assine</a>
+        </div>
+        <p class="caixa-aviso" id="esqueci-txt" hidden><span>Peça uma senha nova ao seu treinador ou à administração da TCRUN. Eles definem a senha na ficha do aluno ou em Equipe.</span></p>
+        <div class="demo">
+          <p><b>Protótipo:</b> contas de teste criadas na primeira vez (senha <code>tcrun123</code>). Toque para preencher:</p>
+          <div class="demo-botoes">
+            <button type="button" class="btn" data-demo="admin@tcrun.com.br">Administração</button>
+            <button type="button" class="btn" data-demo="treinador@tcrun.com.br">Treinador</button>
+            <button type="button" class="btn" data-demo="marina@exemplo.com">Aluna (Marina)</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="js/nucleo/util.js"></script>
+<script src="js/nucleo/banco.js"></script>
+<script src="js/nucleo/sessao.js"></script>
+<script src="js/calculos/treino.js"></script>
+<script src="js/calculos/registro.js"></script>
+<script src="js/dados/exemplo.js"></script>
+<script src="js/site/entrar.js"></script>
+</body>
+</html>

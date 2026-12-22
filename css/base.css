@@ -1,0 +1,96 @@
+/* TCRUN — base: fontes, cores da marca, tipografia e estrutura da página (topo, menu horizontal, conteúdo, rodapé). */
+@font-face { font-family: "Switzer"; src: url(../fonts/Switzer-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url(../fonts/Switzer-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Switzer"; src: url(../fonts/Switzer-Semibold.woff2) format("woff2"); font-weight: 600 800; font-display: swap; }
+
+:root {
+  /* marca */
+  --amarelo: #fdfd00;
+  --amarelo-suave: #fbfba6;
+  --tinta: #0a0a09;
+  /* superfícies */
+  --fundo: #f6f3ee;
+  --cartao: #ffffff;
+  --afundado: #eeeae3;
+  --linha: #e3ded5;
+  --linha-forte: #c9c3b8;
+  --mudo: #5e5d57;
+  /* estados */
+  --ok: #3f6212; --ok-fundo: #e2eeb7;
+  --info: #6b520f; --info-fundo: #f4ead0;
+  --erro: #b42318; --erro-fundo: #fde7e4;
+  /* macros */
+  --c-kcal: #0a0a09;
+  --c-prot: #3f6212;
+  --c-carb: #d9a21b;
+  --c-gord: #b4540f;
+  /* zonas */
+  --z1: #8c8b84; --z2: #3f6212; --z3: #d9a21b; --z4: #b4540f; --z5: #b42318;
+  /* forma */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px;
+  --sombra: 0 1px 2px rgb(10 10 9 / .04), 0 8px 24px rgb(10 10 9 / .06);
+  --fonte: "Switzer", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --serifa: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --topo-h: 60px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 14.5px/1.55 var(--fonte); letter-spacing: -.003em; color: var(--tinta); background: var(--fundo); min-height: 100vh; display: flex; flex-direction: column; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.01em; line-height: 1.2; margin: 0; }
+h1 em, h2 em { font-family: var(--serifa); font-style: italic; font-weight: 400; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* ---------- topo: carvão chapado, cubo amarelo ---------- */
+.topo { position: relative; z-index: 31; height: var(--topo-h); display: flex; align-items: center; gap: 14px; padding: 0 max(16px, 2vw); background: var(--tinta); color: #f6f3ee; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca-cubo { width: 36px; height: 36px; border-radius: 9px; background: var(--amarelo); display: grid; place-items: center; }
+.marca-cubo img { width: 22px; height: auto; }
+.marca-nome { height: 26px; width: auto; filter: invert(1); }
+.topo-info { margin-left: auto; color: #a3a39b; font-size: 13px; }
+.topo-info::first-letter { text-transform: uppercase; }
+.topo .menu-mobile { display: none; color: #f6f3ee; width: 40px; height: 40px; }
+.topo .menu-mobile svg { width: 22px; height: 22px; }
+.topo .menu-mobile:hover { background: rgb(255 255 255 / .12); }
+
+/* ---------- menu horizontal ---------- */
+.barra { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--fundo) 92%, transparent); backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--linha); }
+.barra-in { display: flex; align-items: center; gap: 8px; max-width: 1520px; margin: 0 auto; padding: 0 max(16px, 2vw); min-height: 50px; }
+.barra ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.barra ul a { display: flex; align-items: center; gap: 8px; padding: 13px 9px; text-decoration: none; color: var(--tinta); font-weight: 500; font-size: 14px; letter-spacing: -.01em; white-space: nowrap; }
+.barra ul a svg { width: 17px; height: 17px; flex: none; opacity: .6; }
+.barra ul a:hover { background: var(--afundado); }
+/* tela aberta: grifo amarelo da marca embaixo do nome */
+.barra ul a.ativo { background: linear-gradient(transparent 62%, var(--amarelo) 62% 86%, transparent 86%) no-repeat 50% 0 / calc(100% - 14px) 100%; font-weight: 600; }
+.barra ul a.ativo svg { opacity: 1; }
+.barra-casa { margin-left: auto; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; color: var(--tinta); }
+.barra-casa:hover { background: var(--afundado); }
+.barra-casa svg { width: 20px; height: 20px; }
+
+.conteudo { flex: 1; padding: 22px max(16px, 2vw) 60px; max-width: 1520px; width: 100%; margin: 0 auto; }
+.carregando { color: var(--mudo); padding: 20px; font-size: 18px; }
+
+/* ---------- rodapé: faixa de chevrons da marca ---------- */
+.rodape { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; padding: 22px max(16px, 2vw) 14px; border-top: 1px solid var(--linha); color: var(--mudo); font-size: 13px; }
+.rodape::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M3 1.5 7 5 3 8.5' fill='none' stroke='%23fdfd00' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E") repeat-x 0 0 / 16px 10px; }
+.assinatura { display: inline-flex; align-items: center; gap: 6px; }
+.assinatura img { width: 15px; filter: brightness(0); }
+.assinatura b { color: var(--tinta); letter-spacing: .06em; }
+
+@media (max-width: 900px) {
+  .topo .menu-mobile { display: inline-grid; }
+  .topo { padding: 0 12px; }
+  .topo-info { display: none; }
+  .marca-nome { height: 22px; }
+  .barra { position: static; }
+  .barra-in { min-height: 0; padding: 0; }
+  .barra ul, .barra-casa { display: none; }
+  .menu-aberto .barra { position: sticky; }
+  .menu-aberto .barra ul { display: grid; width: 100%; padding: 8px; gap: 2px; }
+  .barra ul a { padding: 12px; border-radius: var(--r-md); font-size: 15px; }
+  .barra ul a.ativo { background: var(--tinta); color: #f6f3ee; }
+  .barra ul a.ativo svg { color: var(--amarelo); }
+}

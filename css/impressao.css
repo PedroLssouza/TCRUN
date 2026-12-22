@@ -1,0 +1,16 @@
+/* TCRUN — impressão (e "Salvar como PDF"): só o plano ou a semana, sem menu e sem botões. */
+@page { margin: 12mm; }
+body { background: #fff; font-size: 12px; }
+.topo, .barra, .rodape, .nao-imprime, .abas, .tela-topo .tela-acoes, .avisos, #modais, .so-tela { display: none !important; }
+.conteudo { padding: 0; max-width: none; }
+.so-impressao { display: block; margin-bottom: 10px; }
+.so-impressao h2 { font-size: 18px; }
+.tela-topo { margin-bottom: 8px; }
+.tela-topo h1 { font-size: 22px; }
+.painel, .kpi, .dia { box-shadow: none; break-inside: avoid; }
+.entrada { border: 0; padding: 0; min-height: 0; background: transparent; }
+select.entrada { appearance: none; }
+textarea.entrada { resize: none; }
+.semana { grid-template-columns: repeat(4, 1fr); }
+.dia-longo { display: inline !important; } .dia-curto { display: none !important; }
+.sessao { background: #fff !important; }
