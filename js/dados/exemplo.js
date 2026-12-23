@@ -41,7 +41,19 @@ const EXEMPLO = {
 
   /* exemplo, versão 2: ritmos, histórico de peso, provas, 6 semanas passadas com registros e 2 modelos.
      Roda uma vez, também em navegadores que já tinham o exemplo antigo. */
-  atualizar() { EXEMPLO.v2(); EXEMPLO.financeiro(); EXEMPLO.depoimento(); },
+  atualizar() { EXEMPLO.v2(); EXEMPLO.financeiro(); EXEMPLO.depoimento(); EXEMPLO.turmas(); },
+
+  /* turmas sugeridas, com a aluna de exemplo em Meia maratona; roda uma vez */
+  turmas() {
+    const a = DB.todos('alunos').find(x => x.exemplo);
+    if (!a || a.exemploTurmas) return;
+    DB.dados.alunos[a.id] = { ...a, exemploTurmas: true };
+    const tr = CONTA.porEmail('treinador@tcrun.com.br'), por = tr ? tr.id : '';
+    const tem = n => DB.todos('turmas').some(t => U.norm(t.nome) === U.norm(n));
+    for (const [nome, descricao, ids] of [['Iniciante', 'Quem está começando a correr.', []], ['Online', 'Alunos que treinam de outras cidades.', []], ['Meia maratona', 'Ciclo de preparação para os 21 km.', [a.id]]])
+      if (!tem(nome)) DB.salva('turmas', { nome, descricao, alunoIds: ids, criadoPor: por });
+    DB.gravar();
+  },
 
   /* um depoimento aprovado da aluna de exemplo, para a seção Histórias do site não ficar vazia na demonstração */
   depoimento() {
@@ -133,6 +145,7 @@ const EXEMPLO = {
     for (const p of DB.todos('provas')) if (ids.has(p.alunoId)) delete DB.dados.provas[p.id];
     for (const c of DB.todos('cobrancas')) if (ids.has(c.alunoId)) delete DB.dados.cobrancas[c.id];
     for (const d of DB.todos('depoimentos')) if (ids.has(d.alunoId)) delete DB.dados.depoimentos[d.id];
+    for (const t of DB.todos('turmas')) DB.dados.turmas[t.id] = { ...t, alunoIds: (t.alunoIds || []).filter(x => !ids.has(x)) };
     for (const c of ['alunos', 'semanas', 'despesas']) for (const r of DB.todos(c)) if (r.exemplo) delete DB.dados[c][r.id];
     DB.gravar();
   }

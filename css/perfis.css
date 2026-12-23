@@ -279,3 +279,28 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .lista-depos p { margin: 6px 0 0; color: #d4d4cf; max-width: 70ch; }
 .lista-depos .linha-botoes { display: flex; gap: 6px; flex: none; }
 @media (max-width: 640px) { .lista-depos li { flex-direction: column; } }
+
+/* turmas (treinador e administração) */
+.tag-turma { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; vertical-align: middle; line-height: 1.6; color: var(--texto); background: var(--afundado); border: 1px solid var(--linha-forte); }
+.tag-turma::before { content: "#"; color: var(--mudo); font-weight: 700; }
+.selos .tag-turma { margin-right: 0; }
+.dd-turmas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.grade-turmas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.turma-cartao { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.turma-topo { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.turma-topo h3 { font-size: 20px; margin: 0 0 2px; }
+.turma-topo p { margin: 0; font-size: 13.5px; }
+.turma-num { flex: none; font-size: 13px; color: var(--mudo); text-align: right; }
+.turma-num b { display: block; font-size: 26px; line-height: 1; color: var(--texto); font-variant-numeric: tabular-nums; }
+.turma-membros { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1; align-content: start; }
+.turma-membros li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; }
+.turma-membros a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; min-width: 0; }
+.turma-membros a:hover { text-decoration: underline; }
+.avatar.mini { width: 26px; height: 26px; border-radius: 50%; font-size: 10.5px; }
+.turma-cartao .barra-acoes { margin-top: auto; flex-wrap: wrap; }
+.turma-sugestoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 16px; font-size: 13.5px; }
+.filtro-turma { margin-top: 8px; align-items: center; }
+.filtro-turma > span { font-size: 13px; margin-right: 2px; }
+.checks-turma { margin-bottom: 6px; }
+.filtro-turma { flex-basis: 100%; }
+.turma-topo h3 { text-transform: none; letter-spacing: -.01em; }

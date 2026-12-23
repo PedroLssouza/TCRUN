@@ -8,6 +8,7 @@ const ICONES = {
   corrida: '<circle cx="14.5" cy="4.5" r="2"/><path d="M8 21l3.5-6.5L14 17v4M6 12.5l3-3.5 4 1 3 4h3M10.5 9.5 9 14"/>',
   dinheiro: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
   equipe: '<circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.3"/><circle cx="19" cy="10" r="2.3"/><path d="M6.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M1.5 19c.4-2 1.6-3.3 3.3-3.6M22.5 19c-.4-2-1.6-3.3-3.3-3.6"/>',
+  turma: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="9.5" r="2.6"/><path d="M7.3 17.8c.9-2.4 2.7-3.7 4.7-3.7s3.8 1.3 4.7 3.7"/>',
   conta: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6.5 8-6.5s7 2.5 8 6.5"/>',
   sair: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>',
   trofeu: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a2 2 0 0 0 2 4h1M16 6h3a2 2 0 0 1-2 4h-1M12 13v4M8 21h8M9 17h6v4H9z"/>',

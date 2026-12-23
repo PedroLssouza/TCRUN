@@ -78,6 +78,14 @@ Os planos e os preços ficam em `js/dados/planos.js`. **Os valores atuais são e
   - no seletor de aluno, agrupado por nível.
 - Ao aplicar um modelo, colocar um treino pronto ou marcar uma prova, os botões "Marcar: Iniciantes / Intermediários / Avançados" selecionam um grupo inteiro de uma vez.
 
+### Turmas
+Treinador e administração criam turmas (ex.: Iniciante, Online, TAF, Meia maratona) e colocam os alunos nelas. Um aluno pode estar em várias turmas, e **o aluno não vê as turmas**.
+- Tela **Turmas** no menu, com botões para criar as turmas mais comuns num toque.
+- Colocar alunos pela turma ou pela ficha do aluno (campo *Turmas*).
+- Filtro por turma na lista de alunos.
+- Em "Colocar em alunos" (semana pronta, treino pronto e provas), um botão por turma marca todos os alunos dela.
+- O treinador vê e mexe só nos próprios alunos dentro de cada turma. Renomear e excluir: quem criou a turma ou a administração.
+
 ### Registro do treino (planejado x realizado)
 - **O aluno** toca no treino de hoje, ou de um dia que já passou, e conta como foi:
   - Feito, Parcial ou Não fiz;

@@ -104,10 +104,14 @@ const UI = {
   /* lista de alunos com caixas de marcar e botões para marcar um nível inteiro de uma vez */
   checksAlunos(alunos, marcados = [], extra = () => '') {
     const niveis = UI.NIVEIS.filter(n => alunos.some(a => a.nivel === n));
-    return '<div class="checks-wrap">' + (niveis.length > 1 || alunos.length > 3 ? '<div class="checks-rapido"><span>Marcar:</span>' +
+    /* turmas com algum desses alunos: um botão para marcar a turma inteira */
+    const turmas = DB.todos('turmas').filter(t => alunos.some(a => (t.alunoIds || []).includes(a.id))).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    const daTurma = a => turmas.filter(t => t.alunoIds.includes(a.id)).map(t => t.id).join(' ');
+    return '<div class="checks-wrap">' + (turmas.length ? '<div class="checks-rapido checks-turma"><span>Turma:</span>' + turmas.map(t => '<button type="button" class="btn sm" data-sel-turma="' + U.esc(t.id) + '">' + U.esc(t.nome) + '</button>').join('') + '</div>' : '') +
+      (niveis.length > 1 || alunos.length > 3 ? '<div class="checks-rapido"><span>Marcar:</span>' +
       niveis.map(n => '<button type="button" class="btn sm" data-sel-nivel="' + U.esc(n) + '">' + U.esc(n) + 's</button>').join('') +
       '<button type="button" class="btn sm" data-sel-nivel="*">Todos</button><button type="button" class="btn sm" data-sel-nivel="-">Nenhum</button></div>' : '') +
-      '<div class="checks checks-alunos">' + alunos.map(a => '<label><input type="checkbox" value="' + U.esc(a.id) + '" data-nivel="' + U.esc(a.nivel || '') + '"' + (marcados.includes(a.id) ? ' checked' : '') + '> <span class="checks-nome">' + U.esc(a.nome) + extra(a) + '</span>' + UI.nivel(a.nivel) + '</label>').join('') + '</div></div>';
+      '<div class="checks checks-alunos">' + alunos.map(a => '<label><input type="checkbox" value="' + U.esc(a.id) + '" data-nivel="' + U.esc(a.nivel || '') + '" data-turmas="' + U.esc(daTurma(a)) + '"' + (marcados.includes(a.id) ? ' checked' : '') + '> <span class="checks-nome">' + U.esc(a.nome) + extra(a) + '</span>' + UI.nivel(a.nivel) + '</label>').join('') + '</div></div>';
   },
 
   /* seletor de aluno, com os alunos agrupados por nível */
@@ -129,4 +133,10 @@ document.addEventListener('click', e => {
   if (!b) return;
   const n = b.dataset.selNivel, caixas = $$('.checks-alunos input', b.closest('.checks-wrap'));
   for (const c of caixas) c.checked = n === '*' ? true : n === '-' ? false : c.dataset.nivel === n ? true : c.checked;
+});
+/* botão de turma: marca os alunos da turma (os outros marcados continuam) */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sel-turma]');
+  if (!b) return;
+  for (const c of $$('.checks-alunos input', b.closest('.checks-wrap'))) if ((c.dataset.turmas || '').split(' ').includes(b.dataset.selTurma)) c.checked = true;
 });
