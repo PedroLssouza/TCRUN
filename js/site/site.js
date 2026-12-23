@@ -15,7 +15,7 @@
       '<span class="h-plano-periodo">' + U.esc(periodoNome(p)) + '</span><h3>' + U.esc(p.nome) + '</h3>' +
       '<p class="h-preco"><small>R$</small><b>' + Number(reais).toLocaleString('pt-BR') + '</b><span>,' + cent + '<br>/mês</span></p>' +
       '<p class="h-preco-sub">' + (meses > 1 ? DINHEIRO(p.preco) + ' no ' + U.esc(p.periodo) + ' · ' : '') + 'cerca de ' + DINHEIRO(p.preco / (meses * 30)) + ' por dia</p>' +
-      '<ul>' + (p.inclui || []).map(x => '<li>' + U.esc(x) + '</li>').join('') + '<li>Presencial em São Luís ou online</li></ul>' +
+      '<ul>' + (p.inclui || []).map(x => '<li>' + U.esc(x) + '</li>').join('') + '</ul>' +
       '<a class="btn ' + (p.destaque ? 'escuro' : 'pri') + ' lg largo" href="assinar.html?plano=' + encodeURIComponent(p.id) + '">Quero o ' + U.esc(p.nome) + ' ' + seta + '</a></article>';
   }).join('');
 
