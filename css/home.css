@@ -112,7 +112,12 @@
 .h-mapa span { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); font-size: 12.5px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .h-mapa span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--amarelo); box-shadow: 0 0 0 6px rgb(253 253 0 / .18); }
 .anima .h-mapa span::before { animation: h-pulso 2.4s ease-out infinite; }
-.h-mapa span:nth-child(2)::before { width: 16px; height: 16px; }
+.h-mapa svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.h-mapa path { fill: rgb(253 253 0 / .07); stroke: var(--amarelo); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.h-mapa span { font-size: 11.5px; text-shadow: 0 1px 3px #000; }
+.h-mapa .h-casa::before { width: 16px; height: 16px; }
+.h-mapa .h-casa { color: var(--amarelo); transform: translate(-50%, -8px); }
+.h-mapa span { transform: translate(-50%, -6px); gap: 4px; }
 @keyframes h-pulso { 0% { box-shadow: 0 0 0 0 rgb(253 253 0 / .45); } 100% { box-shadow: 0 0 0 16px rgb(253 253 0 / 0); } }
 @media (max-width: 860px) { .h-online { grid-template-columns: 1fr; } .h-mapa { max-width: 420px; } }
 
