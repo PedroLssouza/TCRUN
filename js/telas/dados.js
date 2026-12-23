@@ -10,7 +10,7 @@ Rotas.registra('dados', {
       '<div class="grade-2"><section class="painel"><h2>Cópia de <em>segurança</em></h2><p>Baixe um arquivo com todos os dados. Use para guardar um backup ou para abrir os mesmos dados em outro computador ou navegador.</p>' +
       '<div class="barra-acoes"><button type="button" class="btn pri" data-a="exportar">Exportar cópia</button><label class="btn">Importar cópia<input type="file" accept=".json,application/json" data-importar hidden></label></div>' +
       '<p class="nota">Importar substitui todos os dados atuais pelos do arquivo.</p></section>' +
-      '<section class="painel"><h2>Limpar</h2>' + (temExemplo ? '<p>Apague o aluno de exemplo (Marina Souza) com as semanas, os registros e as provas dele.</p><button type="button" class="btn" data-a="exemplo">Apagar dados de exemplo</button>' : '<p class="mudo">Não há dados de exemplo.</p>') +
+      '<section class="painel"><h2>Limpar</h2>' + (temExemplo ? '<p>Apague o aluno de exemplo (Marina Souza) com as semanas, os registros, as provas e o financeiro de exemplo.</p><button type="button" class="btn" data-a="exemplo">Apagar dados de exemplo</button>' : '<p class="mudo">Não há dados de exemplo.</p>') +
       '<hr><p>Apaga todos os alunos, semanas, registros, provas e modelos deste navegador.</p><button type="button" class="btn perigo" data-a="tudo">Apagar tudo</button></section></div>';
 
     el.addEventListener('click', async e => {

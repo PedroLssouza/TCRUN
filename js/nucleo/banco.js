@@ -6,7 +6,7 @@
 
 const DB = {
   CHAVE: 'tcrun.dados.v1',
-  COLECOES: ['alunos', 'semanas', 'usuarios', 'registros', 'provas', 'modelos'],
+  COLECOES: ['alunos', 'semanas', 'usuarios', 'registros', 'provas', 'modelos', 'cobrancas', 'despesas', 'precos'],
   dados: {},
   ouvintes: new Set(),
 
@@ -53,7 +53,7 @@ const DB = {
     DB.gravar();
   },
 
-  /* apaga alunos, semanas, registros, provas e modelos; as contas de treinador e admin continuam (senão ninguém entra) */
+  /* apaga alunos, semanas, registros, provas, modelos e o financeiro; as contas de treinador e admin continuam (senão ninguém entra) */
   limpa() {
     for (const c of DB.COLECOES) if (c !== 'usuarios') DB.dados[c] = {};
     for (const u of DB.todos('usuarios')) if (u.papel === 'aluno') delete DB.dados.usuarios[u.id];

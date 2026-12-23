@@ -3,6 +3,9 @@
    Podem ser apagados em Dados › Apagar dados de exemplo. */
 'use strict';
 
+/* nome do mês por extenso ("novembro de 2026"), usado nas despesas de exemplo */
+const FIN_MES = ym => { const [a, m] = ym.split('-').map(Number); return new Date(a, m - 1, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }); };
+
 const EXEMPLO = {
   criar() {
     const aluno = DB.salva('alunos', {
@@ -38,7 +41,9 @@ const EXEMPLO = {
 
   /* exemplo, versão 2: ritmos, histórico de peso, provas, 6 semanas passadas com registros e 2 modelos.
      Roda uma vez, também em navegadores que já tinham o exemplo antigo. */
-  atualizar() {
+  atualizar() { EXEMPLO.v2(); EXEMPLO.financeiro(); },
+
+  v2() {
     const a = DB.todos('alunos').find(x => x.exemplo);
     if (!a || a.exemploV2 || typeof REG === 'undefined') return;
     const dia = n => TRE.somaDias(U.hoje(), n), tr = CONTA.porEmail('treinador@tcrun.com.br');
@@ -89,11 +94,37 @@ const EXEMPLO = {
     }
   },
 
+  /* exemplo do financeiro (roda uma vez): a aluna no plano Performance com 5 meses pagos e o mês atual em aberto,
+     algumas despesas da assessoria e o treinador recebendo por aluno ativo. Tudo marcado como exemplo. */
+  financeiro() {
+    const a = DB.todos('alunos').find(x => x.exemplo);
+    if (!a || a.exemploFin) return;
+    const ym0 = U.hoje().slice(0, 7), mes = n => { const [y, m] = ym0.split('-').map(Number), d = new Date(y, m - 1 + n, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+    const as = a.assinatura || { planoId: 'performance', nome: 'Performance', preco: 229, periodo: 'mês', meses: 1, desconto: 0, vencDia: 10, forma: 'Pix', status: 'Ativa', desde: mes(-5) + '-10T12:00:00' };
+    DB.dados.alunos[a.id] = { ...a, exemploFin: true, assinatura: as };
+    const tr = CONTA.porEmail('treinador@tcrun.com.br');
+    if (tr && !tr.remun) DB.dados.usuarios[tr.id] = { ...tr, remun: { tipo: 'porAluno', valor: 80 } };
+    DB.gravar();
+    if (!a.assinatura) for (let i = -5; i <= 0; i++) {
+      const m = mes(i), pago = i < 0;
+      DB.salva('cobrancas', { alunoId: a.id, tipo: 'mensalidade', competencia: m, descricao: 'Performance', valor: 229, vencimento: m + '-10', status: pago ? 'paga' : 'aberta', pagoEm: pago ? m + '-' + ['08', '10', '12', '09', '10'][i + 5] : '', forma: pago ? 'Pix' : '', exemplo: true });
+    }
+    const d = (n, dia, descricao, categoria, valor, o = {}) => DB.salva('despesas', { data: mes(n) + '-' + dia, descricao, categoria, valor, status: 'paga', pagoEm: mes(n) + '-' + dia, forma: 'Pix', exemplo: true, ...o });
+    for (let i = -5; i <= 0; i++) {
+      d(i, '05', 'Aplicativo e planilhas', 'Software e assinaturas', 49, { recorrente: true, serie: 'exemplo-software', ...(i === 0 ? { status: 'aberta', pagoEm: '' } : {}) });
+      if (i % 2 === 0) d(i, '15', 'Anúncios no Instagram', 'Marketing', 60);
+      if (i < 0 && tr) d(i + 1, '05', 'Pagamento ' + tr.nome + ' · ' + FIN_MES(mes(i)), 'Equipe (treinadores)', 80, { treinadorId: tr.id, competencia: mes(i) });
+    }
+    d(-3, '20', 'Cones, elásticos e coletes', 'Equipamentos e material', 120);
+    d(-1, '13', 'Hidratação no treino coletivo de sábado', 'Eventos e inscrições', 40);
+  },
+
   apagar() {
     const ids = new Set(DB.todos('alunos').filter(a => a.exemplo).map(a => a.id));
     for (const r of DB.todos('registros')) if (ids.has(r.alunoId)) delete DB.dados.registros[r.id];
     for (const p of DB.todos('provas')) if (ids.has(p.alunoId)) delete DB.dados.provas[p.id];
-    for (const c of ['alunos', 'semanas']) for (const r of DB.todos(c)) if (r.exemplo) delete DB.dados[c][r.id];
+    for (const c of DB.todos('cobrancas')) if (ids.has(c.alunoId)) delete DB.dados.cobrancas[c.id];
+    for (const c of ['alunos', 'semanas', 'despesas']) for (const r of DB.todos(c)) if (r.exemplo) delete DB.dados[c][r.id];
     DB.gravar();
   }
 };

@@ -19,7 +19,7 @@
 
   await CONTA.preparar();
   const params = new URLSearchParams(location.search);
-  const st = { etapa: 0, plano: PLANO_DE(params.get('plano')) || PLANOS.find(p => p.destaque) || PLANOS[0], d: { sexo: 'F' }, forma: 'pix', enviando: false };
+  const st = { etapa: 0, plano: PLANOS.find(p => p.id === params.get('plano')) || PLANOS.find(p => p.destaque) || PLANOS[0], d: { sexo: 'F' }, forma: 'pix', enviando: false };
 
   /* ---------- peças ---------- */
   const campo = (k, rot, o = {}) => {
@@ -167,11 +167,14 @@
     const aluno = DB.salva('alunos', {
       nome: d.nome, email: CONTA.limpaEmail(d.email), celular: fone(d.celular), sexo: d.sexo || 'F', nasc: d.nasc,
       peso: U.num(d.peso), altura: U.num(d.altura), objetivoTexto: d.objetivo, nivel: NIVEL(d.nivel),
-      protKg: 1.6, gordKg: 1.0, provaAlvo: d.provaAlvo || '', treinadorId: '', origem: 'site',
+      provaAlvo: d.provaAlvo || '', treinadorId: '', origem: 'site',
       saude: { parq: PARQ.map((q, i) => [q, d['q' + i]]), precisaLiberacao: sim.length > 0 },
       obs: ['Objetivo: ' + d.objetivo + '. Experiência: ' + d.nivel + '.', sim.length ? 'ATENÇÃO, respondeu SIM no PAR-Q: ' + sim.join(' / ') + ' Pedir liberação médica antes de começar.' : 'PAR-Q: todas as respostas "Não".'].join('\n'),
-      assinatura: { planoId: p.id, nome: p.nome, preco: p.preco, periodo: p.periodo, forma: st.forma === 'pix' ? 'Pix' : 'Cartão de crédito', status: 'Ativa', desde: new Date().toISOString(), simulado: true }
+      assinatura: { planoId: p.id, nome: p.nome, preco: p.preco, periodo: p.periodo, meses: p.meses || 1, vencDia: Math.min(28, new Date().getDate()), forma: st.forma === 'pix' ? 'Pix' : 'Cartão de crédito', status: 'Ativa', desde: new Date().toISOString(), simulado: true }
     });
+    /* o primeiro pagamento entra no financeiro como recebido */
+    const hoje = U.hoje();
+    DB.salva('cobrancas', { alunoId: aluno.id, tipo: 'mensalidade', competencia: hoje.slice(0, 7), descricao: p.nome + ((p.meses || 1) > 1 ? ' (' + p.periodo + ')' : ''), valor: p.preco, vencimento: hoje, status: 'paga', pagoEm: hoje, forma: aluno.assinatura.forma, simulado: true });
     const u = await CONTA.criar({ nome: d.nome, email: d.email, senha: d.senha, papel: 'aluno', alunoId: aluno.id });
     CONTA.abrirSessao(u.id);
     st.etapa = 3;

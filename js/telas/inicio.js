@@ -76,7 +76,10 @@ Rotas.registra('inicio', {
     const faltas = semTreino.map(a => [a, 'Sem treino nesta semana', lnk('treino-semanal', a.id), 'Montar treino']);
 
     const primeiro = (CONTA.atual().nome || '').replace(/\(.*\)/, '').trim().split(/\s+/)[0] || 'TCRUN';
-    el.innerHTML = (semTreinador.length ? '<div class="caixa info faixa-aviso"><b>' + semTreinador.length + ' aluno(s) novo(s) sem treinador.</b> Escolha quem vai treinar cada um. <a class="btn sm" href="#equipe">Distribuir alunos</a></div>' : '') +
+    /* administração: aviso de mensalidades em atraso (o financeiro só ela vê) */
+    const atrasos = admin && typeof FIN !== 'undefined' ? (FIN.preparar(), FIN.atrasadas()) : [];
+    el.innerHTML = (atrasos.length ? '<div class="caixa erro faixa-aviso"><b>' + atrasos.length + ' mensalidade(s) em atraso</b>, somando ' + DINHEIRO(U.soma(atrasos, c => c.valor)) + '. <a class="btn sm" href="#financeiro">Abrir financeiro</a></div>' : '') +
+      (semTreinador.length ? '<div class="caixa info faixa-aviso"><b>' + semTreinador.length + ' aluno(s) novo(s) sem treinador.</b> Escolha quem vai treinar cada um. <a class="btn sm" href="#equipe">Distribuir alunos</a></div>' : '') +
       '<section class="hero"><div class="hero-topo"><h1>' + saud + ', <em>' + U.esc(primeiro) + '.</em></h1>' +
       '<p>' + U.esc(agora.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })) + ' · Assessoria de corrida</p></div>' + hero + '</section>' +
       '<nav class="atalhos" aria-label="Atalhos">' + atalhos + '</nav>' +

@@ -45,8 +45,9 @@ Os planos e os preços ficam em `js/dados/planos.js`. **Os valores atuais são e
   - Minha evolução;
   - Minha conta.
 - **Treinador** trabalha só com os **próprios** alunos, em Início, Alunos, Treino da semana, Modelos e Provas. Na ficha de cada aluno, ele cria ou redefine o login do aluno.
-- **Administração / supervisor** vê tudo e tem duas telas a mais:
-  - **Equipe**: cadastra treinadores e supervisores, distribui os alunos, acompanha as assinaturas e a receita simulada;
+- **Administração / supervisor** vê tudo e tem três telas a mais:
+  - **Equipe**: cadastra treinadores e supervisores e distribui os alunos;
+  - **Financeiro** (veja abaixo);
   - **Dados e backup**.
 
 ### Treino da semana
@@ -95,11 +96,36 @@ Os planos e os preços ficam em `js/dados/planos.js`. **Os valores atuais são e
 - O aviso aparece de novo se a prova mudar de nome, de data ou de distância.
 - Depois da prova, o treinador ou o aluno registra o resultado.
 
+### Financeiro (só a administração)
+Treinadores e alunos não abrem esta área nem veem valores. Na ficha do aluno, o quadro Assinatura só aparece para a administração. O aluno vê apenas a própria assinatura e a próxima mensalidade em Minha conta.
+
+- **Visão geral do mês:**
+  - recebido, despesas pagas, resultado e a receber;
+  - em atraso, receita recorrente por mês, assinaturas ativas, ticket médio e inadimplência;
+  - gráfico de receitas e despesas dos últimos 6 meses e despesas por categoria;
+  - listas "Em atraso" e "Vencem nos próximos 7 dias", com botão **Receber** e mensagem de cobrança pronta no WhatsApp.
+- **Mensalidades:**
+  - criadas sozinhas todo mês para as assinaturas ativas (planos trimestrais a cada 3 meses);
+  - receber (data, forma e valor), desfazer, editar e cancelar;
+  - cobranças avulsas, como inscrição de prova ou camiseta;
+  - filtros: todas, em aberto, pagas e em atraso.
+- **Assinaturas:** plano, preço, desconto, dia do vencimento, forma de pagamento e situação (ativa, pausada ou cancelada). Ao pausar ou cancelar, oferece cancelar as mensalidades que ainda vão vencer.
+- **Despesas:**
+  - lançamento por categoria (equipe, aluguel, material, eventos, marketing, impostos, taxas, software…), pagas ou em aberto;
+  - despesas fixas que se repetem no mês seguinte com um clique.
+- **Pagamento da equipe:**
+  - regra por treinador (valor por aluno ativo, % do que os alunos dele pagaram ou valor fixo);
+  - cálculo do mês e lançamento em Despesas.
+- **Planos e preços:** edita os planos do site (nome, preço, período, itens, destaque, à venda ou não). O site e a compra passam a mostrar os novos valores; as assinaturas existentes mantêm o valor combinado.
+- **Exportar CSV** do mês, para o contador (abre no Excel).
+- A compra pelo site já entra como primeira mensalidade paga.
+
 ### Dados de exemplo
 Na primeira vez que o sistema abre, ele cria a aluna Marina Souza com:
 - semanas de treino e o histórico de 6 semanas;
 - registros, ritmos e 2 provas;
-- 2 modelos de semana.
+- 2 modelos de semana;
+- financeiro de exemplo: plano Performance com 5 meses pagos e o mês atual em aberto, algumas despesas e o treinador recebendo R$ 80 por aluno ativo.
 
 Esses dados podem ser apagados em **Dados e backup**.
 
@@ -129,7 +155,9 @@ Esses dados podem ser apagados em **Dados e backup**.
 - [ ] **Periodização**: planejar vários blocos de semanas até a prova (base, construção, polimento) e aplicar de uma vez.
 - [ ] **Biblioteca de exercícios** com vídeo ou foto para fortalecimento e mobilidade.
 - [ ] **Testes periódicos**: lembrar o treinador de refazer o teste de ritmo a cada X semanas e mostrar a evolução dos ritmos.
-- [ ] **Relatórios para a administração**: alunos ativos, cancelamentos, receita por mês e carga de alunos por treinador.
+- [ ] **Relatórios anuais**: receita e resultado por ano, crescimento de alunos e motivos de cancelamento.
+- [ ] **Recibo e nota fiscal**: emitir recibo em PDF para o aluno e integrar a emissão de nota fiscal de serviço (NFS-e).
+- [ ] **Cobrança automática**: com o pagamento real ligado, dar baixa sozinha nas mensalidades e enviar o lembrete de vencimento sem o admin precisar abrir o WhatsApp.
 - [ ] **Exportar a planilha** do aluno em PDF com a marca da assessoria, para enviar por WhatsApp.
 
 ### Melhorias de usabilidade
@@ -145,9 +173,9 @@ index.html · entrar.html · assinar.html   páginas públicas (visual em css/si
 app.html      o app
 css/          base.css (marca e estrutura) · componentes.css · aurum.css (visual) · perfis.css · impressao.css · site.css
 js/nucleo/    util.js · banco.js (onde os dados são salvos) · sessao.js (contas, login e quem vê o quê) · ui.js · rotas.js
-js/dados/     exemplo.js (aluna de exemplo) · planos.js (planos e preços)
+js/dados/     exemplo.js (aluna de exemplo) · planos.js (planos padrão; os editados ficam no banco)
 js/calculos/  treino.js (volume, datas e ritmos por zona) · registro.js (treino feito)
-js/telas/     inicio · alunos · treino-semanal · modelos · provas · evolucao · equipe · dados · meu-treino (área do aluno)
+js/telas/     inicio · alunos · treino-semanal · modelos · provas · evolucao · equipe · financeiro · dados · meu-treino (área do aluno)
 js/app.js     menu e inicialização
 ```
 Os cálculos ficam separados das telas. Quando chegar a hora do servidor, só `banco.js` e `sessao.js` precisam mudar.

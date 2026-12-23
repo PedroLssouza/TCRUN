@@ -13,13 +13,13 @@ const EQUIPE = {
     const alunos = DB.todos('alunos').sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     const membros = DB.todos('usuarios').filter(u => u.papel !== 'aluno').sort((a, b) => (a.papel === b.papel ? 0 : a.papel === 'admin' ? -1 : 1) || a.nome.localeCompare(b.nome, 'pt-BR'));
     const fila = alunos.filter(EQUIPE.semTreinador), ativos = alunos.filter(a => a.assinatura && a.assinatura.status === 'Ativa');
-    const receita = U.soma(ativos, a => (+a.assinatura.preco || 0) / ((PLANO_DE(a.assinatura.planoId) || { meses: 1 }).meses || 1));
+    const receita = FIN.mrr();
     const eu = CONTA.atual();
 
     el.innerHTML = UI.cabecalho('Equipe', 'e alunos', 'Treinadores, supervisores e quem treina cada aluno.', '<button type="button" class="btn pri" data-a="novo-membro">+ Novo treinador</button>') +
       '<div class="kpis"><div class="kpi"><b>' + ACESSO.treinadores().length + '</b><span>treinadores ativos</span></div><div class="kpi"><b>' + alunos.length + '</b><span>alunos</span></div>' +
-      '<div class="kpi"><b' + (fila.length ? ' class="alerta"' : '') + '>' + fila.length + '</b><span>sem treinador</span></div><div class="kpi"><b>' + ativos.length + '</b><span>assinaturas pelo site</span></div>' +
-      '<div class="kpi"><b>' + DINHEIRO(receita) + '</b><span>receita mensal (simulada)</span></div></div>' +
+      '<div class="kpi"><b' + (fila.length ? ' class="alerta"' : '') + '>' + fila.length + '</b><span>sem treinador</span></div><div class="kpi"><b>' + ativos.length + '</b><span>assinaturas ativas</span></div>' +
+      '<a class="kpi kpi-link" href="#financeiro"><b>' + DINHEIRO(receita) + '</b><span>receita recorrente por mês · ver financeiro</span></a></div>' +
 
       '<section class="painel"><h2>Alunos sem <em>treinador</em></h2>' + (fila.length
         ? '<p class="mudo">Compraram pelo site ou foram cadastrados sem treinador. Escolha quem vai acompanhar cada um.</p><ul class="pessoas">' + fila.map(a => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="#aluno/' + encodeURIComponent(a.id) + '">' + U.esc(a.nome) + '</a><small>' +
@@ -39,7 +39,7 @@ const EQUIPE = {
       '<section class="painel"><h2>Todos os <em>alunos</em></h2>' + (alunos.length ? '<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Aluno</th><th>Treinador</th><th>Plano</th><th>Acesso ao app</th></tr></thead><tbody>' +
         alunos.map(a => { const c = ACESSO.contaDoAluno(a.id); return '<tr><td><a href="#aluno/' + encodeURIComponent(a.id) + '">' + U.esc(a.nome) + '</a></td>' +
           '<td><select class="entrada seletor-curto" data-atribuir="' + U.esc(a.id) + '" aria-label="Treinador de ' + U.esc(a.nome) + '">' + EQUIPE.opcoesTreinador(EQUIPE.semTreinador(a) ? '' : a.treinadorId) + '</select></td>' +
-          '<td>' + (a.assinatura ? U.esc(a.assinatura.nome) + ' <small>' + DINHEIRO(a.assinatura.preco) + '/' + U.esc(a.assinatura.periodo) + '</small>' : '<span class="mudo">–</span>') + '</td>' +
+          '<td>' + (a.assinatura ? U.esc(a.assinatura.nome) + ' <small>' + DINHEIRO(FIN.valor(a.assinatura)) + '/' + U.esc(a.assinatura.periodo) + (a.assinatura.status !== 'Ativa' ? ' · ' + U.esc(a.assinatura.status) : '') + '</small>' : '<span class="mudo">–</span>') + '</td>' +
           '<td>' + (c ? (c.ativo === false ? '<span class="selo alerta">desativado</span>' : '<span class="selo ok">' + U.esc(c.email) + '</span>') : '<span class="mudo">sem login</span>') + '</td></tr>'; }).join('') + '</tbody></table></div>'
         : '<p class="mudo">Nenhum aluno ainda.</p>') + '</section>';
 

@@ -172,13 +172,21 @@ const ALUNOS = {
 
   /* ---------- acesso do aluno ao app ---------- */
   htmlAcesso(a) {
-    const c = ACESSO.contaDoAluno(a.id), as = a.assinatura;
-    const assin = as ? '<dl class="dados curto"><dt>Plano</dt><dd>' + U.esc(as.nome) + '</dd><dt>Valor</dt><dd>' + DINHEIRO(as.preco) + ' /' + U.esc(as.periodo) + '</dd><dt>Pagamento</dt><dd>' + U.esc(as.forma) + ' · ' + U.esc(as.status) + '</dd><dt>Desde</dt><dd>' + U.esc(new Date(as.desde).toLocaleDateString('pt-BR')) + '</dd></dl>' : '';
-    return '<div class="grade-2"><section class="painel"><h2>Acesso ao <em>app</em></h2>' +
+    const c = ACESSO.contaDoAluno(a.id);
+    const acesso = '<section class="painel"><h2>Acesso ao <em>app</em></h2>' +
       (c ? '<p>O aluno entra com <b>' + U.esc(c.email) + '</b> e vê o treino do dia, a semana, a evolução e as provas.' + (c.ativo === false ? ' <span class="selo alerta">acesso desativado</span>' : ' <span class="selo ok">ativo</span>') + '</p>' +
         '<div class="barra-acoes"><button type="button" class="btn sm" data-a="senha-aluno">Definir nova senha</button><button type="button" class="btn sm" data-a="ativar-aluno">' + (c.ativo === false ? 'Reativar acesso' : 'Desativar acesso') + '</button></div>'
-        : '<p class="mudo">Este aluno ainda não tem login. Crie um para ele ver o treino no celular.</p><button type="button" class="btn pri" data-a="criar-acesso">Criar acesso do aluno</button>') +
-      '</section><section class="painel"><h2>Assinatura</h2>' + (assin || '<p class="mudo">Cadastrado pela equipe, sem compra pelo site.</p>') + '</section></div>';
+        : '<p class="mudo">Este aluno ainda não tem login. Crie um para ele ver o treino no celular.</p><button type="button" class="btn pri" data-a="criar-acesso">Criar acesso do aluno</button>') + '</section>';
+    /* valores e pagamentos: só a administração vê */
+    if (CONTA.papel() !== 'admin') return acesso;
+    const as = a.assinatura, cs = DB.todos('cobrancas').filter(x => x.alunoId === a.id);
+    const atr = cs.filter(FIN.atrasada), prox = cs.filter(x => x.status === 'aberta' && !FIN.atrasada(x)).sort((x, y) => x.vencimento.localeCompare(y.vencimento))[0];
+    const ult = cs.filter(x => x.status === 'paga').sort((x, y) => (y.pagoEm || '').localeCompare(x.pagoEm || ''))[0];
+    const assin = as ? '<dl class="dados curto"><dt>Plano</dt><dd>' + U.esc(as.nome) + '</dd><dt>Valor</dt><dd>' + DINHEIRO(FIN.valor(as)) + ' /' + U.esc(as.periodo) + (+as.desconto ? ' <small class="mudo">(desconto ' + DINHEIRO(as.desconto) + ')</small>' : '') + '</dd>' +
+      '<dt>Pagamento</dt><dd>' + U.esc(as.forma || '–') + ' · vence dia ' + FIN.vencDia(as) + '</dd><dt>Situação</dt><dd>' + U.esc(as.status) + '</dd>' +
+      '<dt>Último pagamento</dt><dd>' + (ult ? FIN.dataBr(ult.pagoEm) + ' · ' + DINHEIRO(ult.valor) : '–') + '</dd><dt>Próxima cobrança</dt><dd>' + (prox ? FIN.dataBr(prox.vencimento) + ' · ' + DINHEIRO(prox.valor) : '–') + '</dd></dl>' +
+      (atr.length ? '<div class="caixa erro">' + atr.length + ' mensalidade(s) em atraso: ' + DINHEIRO(U.soma(atr, x => x.valor)) + '.</div>' : '') : '<p class="mudo">Sem plano definido. Defina o plano para o financeiro gerar as mensalidades.</p>';
+    return '<div class="grade-2">' + acesso + '<section class="painel"><div class="painel-topo"><h2>Assinatura</h2><a class="btn sm" href="#financeiro/assinaturas">Financeiro</a></div>' + assin + '</section></div>';
   },
 
   criarAcesso(a) {

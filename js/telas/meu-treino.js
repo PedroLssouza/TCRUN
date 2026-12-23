@@ -97,11 +97,15 @@ const MEU = {
     const u = CONTA.atual(), a = u.papel === 'aluno' ? MEU.aluno() : null, as = a && a.assinatura;
     let assin = '';
     if (u.papel === 'aluno') {
-      let prox = '';
-      if (as) { const d = new Date(as.desde); d.setMonth(d.getMonth() + (PLANO_DE(as.planoId) || { meses: 1 }).meses); prox = d.toLocaleDateString('pt-BR'); }
+      /* o aluno vê só as próprias cobranças */
+      const minhas = a ? DB.todos('cobrancas').filter(c => c.alunoId === a.id && c.status === 'aberta').sort((x, y) => x.vencimento.localeCompare(y.vencimento)) : [];
+      const atr = minhas.filter(c => c.vencimento < U.hoje()), prox = minhas.find(c => c.vencimento >= U.hoje());
+      const valor = as ? Math.max(0, (+as.preco || 0) - (+as.desconto || 0)) : 0, br = d => TRE.data(d).toLocaleDateString('pt-BR');
       assin = '<section class="painel"><h2>Minha <em>assinatura</em></h2>' + (as
-        ? '<dl class="dados"><dt>Plano</dt><dd>' + U.esc(as.nome) + '</dd><dt>Valor</dt><dd>' + DINHEIRO(as.preco) + ' /' + U.esc(as.periodo) + '</dd><dt>Pagamento</dt><dd>' + U.esc(as.forma) + '</dd><dt>Situação</dt><dd><span class="selo ok">' + U.esc(as.status) + '</span></dd>' +
-          '<dt>Assinante desde</dt><dd>' + new Date(as.desde).toLocaleDateString('pt-BR') + '</dd><dt>Próxima renovação</dt><dd>' + prox + '</dd></dl><p class="nota">Pagamento simulado neste protótipo: nada foi cobrado.</p>'
+        ? '<dl class="dados"><dt>Plano</dt><dd>' + U.esc(as.nome) + '</dd><dt>Valor</dt><dd>' + DINHEIRO(valor) + ' /' + U.esc(as.periodo) + '</dd><dt>Pagamento</dt><dd>' + U.esc(as.forma || '–') + '</dd><dt>Situação</dt><dd><span class="selo ' + (as.status === 'Ativa' ? 'ok' : 'alerta') + '">' + U.esc(as.status) + '</span></dd>' +
+          '<dt>Assinante desde</dt><dd>' + new Date(as.desde).toLocaleDateString('pt-BR') + '</dd><dt>Próxima mensalidade</dt><dd>' + (prox ? br(prox.vencimento) + ' · ' + DINHEIRO(prox.valor) : 'nenhuma em aberto') + '</dd></dl>' +
+          (atr.length ? '<div class="caixa erro">Você tem ' + atr.length + ' mensalidade(s) em atraso (' + DINHEIRO(U.soma(atr, c => c.valor)) + '). Fale com a TCRUN para regularizar.</div>' : '') +
+          '<p class="nota">Pagamento simulado neste protótipo: nada foi cobrado.</p>'
         : '<p class="mudo">Seu acesso foi criado pela equipe da TCRUN.</p>') + '</section>';
     }
     el.innerHTML = UI.cabecalho('Minha', 'conta', 'Seus dados de acesso.') + '<div class="grade-2">' +
