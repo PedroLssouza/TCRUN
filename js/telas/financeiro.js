@@ -10,7 +10,7 @@ const FIN = {
   STATUS_ASSIN: ['Ativa', 'Pausada', 'Cancelada'],
   REMUN: [['nenhum', 'Não calcular'], ['porAluno', 'Valor por aluno ativo'], ['percentual', '% do que os alunos dele pagaram no mês'], ['fixo', 'Valor fixo por mês']],
   ABAS: [['geral', 'Visão geral'], ['mensalidades', 'Mensalidades'], ['assinaturas', 'Assinaturas'], ['despesas', 'Despesas'], ['equipe', 'Pagamento da equipe'], ['planos', 'Planos e preços']],
-  COR: { receita: '#fdfd00', despesa: '#5b8def' },
+  get COR() { const c = EVOL.COR; return { receita: c.receita, despesa: c.despesa }; },
   st: { mes: null, filtro: 'todas' },
 
   /* ---------- meses (AAAA-MM) ---------- */
@@ -121,7 +121,7 @@ const FIN = {
       '<div data-fin></div>';
     const box = $('[data-fin]', el);
     FIN['aba_' + aba](box, ym);
-    if (aba === 'geral') { Object.assign(EVOL.COR, FIN.COR); EVOL.ligar(box); }
+    if (aba === 'geral') EVOL.ligar(box);
     FIN.eventos(el, aba);
   },
 

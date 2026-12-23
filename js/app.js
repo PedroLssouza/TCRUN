@@ -35,8 +35,10 @@ const App = {
     const u = CONTA.atual(), hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
     $('#topo-info').innerHTML = '<span class="topo-data">' + U.esc(hoje) + '</span>' +
       '<a class="topo-usuario" href="#minha-conta" title="Minha conta"><span class="avatar">' + U.esc(U.iniciais(u.nome)) + '</span><span class="topo-nome"><b>' + U.esc(u.nome) + '</b><small>' + U.esc(CONTA.PAPEIS[u.papel]) + '</small></span></a>' +
+      '<button type="button" class="btn-tema" data-tema-btn aria-pressed="false" aria-label="Usar tema claro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>' +
       '<button type="button" class="btn-sair" data-acao="sair" title="Sair">' + icone('sair') + '<span>Sair</span></button>';
     $('.marca').setAttribute('href', '#' + Rotas.inicial());
+    if (window.TEMA) TEMA.atualizaBotoes();
   },
 
   sair() { CONTA.sair(); location.replace('entrar.html'); },
@@ -63,6 +65,7 @@ const App = {
     $('.menu-mobile').addEventListener('click', () => { const on = document.body.classList.toggle('menu-aberto'); $('.menu-mobile').setAttribute('aria-expanded', String(on)); });
     $('#barra').addEventListener('click', e => { if (e.target.closest('a')) App.fechaMenu(); });
     window.addEventListener('hashchange', () => Rotas.desenha());
+    window.addEventListener('tcrun-tema', () => { if (!$('#modais').children.length) Rotas.atualiza(); });
     Rotas.desenha();
     /* aluno: aviso das provas que o treinador marcou ou mudou */
     PROVA.avisar();

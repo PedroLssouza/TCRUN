@@ -14,6 +14,7 @@
     });
   };
   aplica(salvo === 'claro' ? 'claro' : 'escuro');
+  window.TEMA = { atualizaBotoes: () => aplica(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro') };
   document.addEventListener('DOMContentLoaded', () => {
     aplica(raiz.dataset.tema === 'claro' ? 'claro' : 'escuro');
     document.addEventListener('click', e => {
@@ -21,6 +22,7 @@
       const novo = raiz.dataset.tema === 'claro' ? 'escuro' : 'claro';
       try { localStorage.setItem(CHAVE, novo); } catch (err) {}
       aplica(novo);
+      window.dispatchEvent(new Event('tcrun-tema'));
     });
   });
 })();

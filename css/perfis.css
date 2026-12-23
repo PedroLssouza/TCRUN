@@ -54,18 +54,18 @@
 
 /* ---------- registro do treino (planejado x realizado) ---------- */
 .reg-selo { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; background: var(--afundado); color: var(--mudo); }
-.reg-selo.reg-feito { background: #24340c; color: #bef264; }
-.reg-selo.reg-parcial { background: #3a2c08; color: #f2c14e; }
+.reg-selo.reg-feito { background: var(--verde-fundo); color: var(--verde); }
+.reg-selo.reg-parcial { background: var(--ouro-fundo); color: var(--ouro-txt); }
 .reg-selo.reg-nao, .reg-selo.reg-dor { background: var(--erro-fundo); color: var(--erro); }
-.reg-selo.reg-pendente { background: #2a2a2a; color: #d4d4cf; border: 1px dashed #6b6b6b; }
-.reg-selo.reg-hoje { background: #2c2c0a; color: var(--amarelo); }
+.reg-selo.reg-pendente { background: var(--pendente-fundo); color: var(--pendente); border: 1px dashed var(--pendente-borda); }
+.reg-selo.reg-hoje { background: var(--amarelo-suave); color: var(--acento); }
 .sessao-real { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--linha-forte); font-size: 12.5px; font-weight: 600; }
 .sessao-real > span:not(.reg-selo) { color: var(--tinta); font-weight: 500; }
 .sessao-dor { display: block; margin-top: 4px; color: var(--erro); font-size: 12.5px; font-weight: 600; }
 .sessao-coment { display: block; margin-top: 4px; color: var(--mudo); font-size: 12.5px; font-style: italic; }
 .sessao.com-registro { border-left-style: double; }
 button.sessao[data-a="registrar"] { cursor: pointer; }
-button.sessao[data-a="registrar"]:hover { border-color: var(--amarelo); }
+button.sessao[data-a="registrar"]:hover { border-color: var(--acento); }
 .sessao.leitura { opacity: .85; }
 .sessao.leitura.com-registro { opacity: 1; }
 
@@ -75,8 +75,8 @@ button.sessao[data-a="registrar"]:hover { border-color: var(--amarelo); }
 .reg-opcao input { position: absolute; opacity: 0; }
 .reg-opcao span { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--linha-forte); border-radius: var(--r-md); font-weight: 700; }
 .reg-opcao input:focus-visible + span { outline: 2px solid var(--amarelo); outline-offset: 2px; }
-.reg-opcao.reg-feito input:checked + span { background: #24340c; border-color: #bef264; color: #bef264; }
-.reg-opcao.reg-parcial input:checked + span { background: #3a2c08; border-color: #f2c14e; color: #f2c14e; }
+.reg-opcao.reg-feito input:checked + span { background: var(--verde-fundo); border-color: var(--verde); color: var(--verde); }
+.reg-opcao.reg-parcial input:checked + span { background: var(--ouro-fundo); border-color: var(--ouro-txt); color: var(--ouro-txt); }
 .reg-opcao.reg-nao input:checked + span { background: var(--erro-fundo); border-color: var(--erro); color: var(--erro); }
 .reg-esforco { border: 0; padding: 0; margin: 12px 0; }
 .reg-esforco legend { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mudo); margin-bottom: 8px; }
@@ -85,12 +85,12 @@ button.sessao[data-a="registrar"]:hover { border-color: var(--amarelo); }
 .reg-esforco label { position: relative; cursor: pointer; }
 .reg-esforco input { position: absolute; opacity: 0; }
 .reg-esforco span { display: grid; place-items: center; min-height: 42px; border: 1px solid var(--linha-forte); border-radius: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.reg-esforco label:nth-child(-n+3) input:checked + span { background: #24340c; border-color: #bef264; color: #bef264; }
-.reg-esforco label:nth-child(n+4):nth-child(-n+7) input:checked + span { background: #3a2c08; border-color: #f2c14e; color: #f2c14e; }
+.reg-esforco label:nth-child(-n+3) input:checked + span { background: var(--verde-fundo); border-color: var(--verde); color: var(--verde); }
+.reg-esforco label:nth-child(n+4):nth-child(-n+7) input:checked + span { background: var(--ouro-fundo); border-color: var(--ouro-txt); color: var(--ouro-txt); }
 .reg-esforco label:nth-child(n+8) input:checked + span { background: var(--erro-fundo); border-color: var(--erro); color: var(--erro); }
 .reg-esforco input:focus-visible + span { outline: 2px solid var(--amarelo); outline-offset: 2px; }
 .reg-marca-dor { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; cursor: pointer; }
-.reg-marca-dor input { width: 18px; height: 18px; accent-color: var(--amarelo); }
+.reg-marca-dor input { width: 18px; height: 18px; accent-color: var(--acento); }
 .reg-caixa { margin-bottom: 14px; }
 @media (max-width: 520px) { .reg-esforco div { grid-template-columns: repeat(5, 1fr); } }
 
@@ -101,7 +101,7 @@ button.sessao[data-a="registrar"]:hover { border-color: var(--amarelo); }
 .linha-reg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 3px; font-size: 13px; color: var(--tinta); }
 .pessoas small.motivo { margin-top: 2px; }
 .pessoas small.motivo-dor { color: var(--erro); font-weight: 600; }
-.pessoas small.motivo-falta { color: #f2c14e; }
+.pessoas small.motivo-falta { color: var(--ouro-txt); }
 .pessoas small.coment { font-style: italic; margin-top: 3px; }
 .numero > b small { font-size: .42em; letter-spacing: -.01em; color: var(--mudo); }
 .grade-inicio + .grade-inicio { margin-top: 18px; }
@@ -114,13 +114,13 @@ button.sessao[data-a="registrar"]:hover { border-color: var(--amarelo); }
 .prova-linha b { font-weight: 600; font-size: 15.5px; }
 .prova-linha small { color: var(--mudo); font-size: 13px; }
 .prova-linha small a { color: var(--tinta); }
-.prova-linha.principal .prova-data { background: var(--amarelo); color: #0a0a09; border-color: var(--amarelo); }
+.prova-linha.principal .prova-data { background: var(--amarelo); color: #0a0a09; border-color: var(--acento); }
 .prova-data { display: grid; place-items: center; width: 52px; min-height: 54px; flex: none; border: 1px solid var(--linha-forte); border-radius: 12px; line-height: 1.05; padding: 4px 0; }
 .prova-data b { font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
 .prova-data small { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: inherit; opacity: .75; }
-.prova-quando { font-size: 13px; font-weight: 600; color: var(--amarelo); }
-.prova-quando.passou { color: #f2c14e; }
-.prova-res { font-size: 13px; font-weight: 600; color: #bef264; }
+.prova-quando { font-size: 13px; font-weight: 600; color: var(--acento); }
+.prova-quando.passou { color: var(--ouro-txt); }
+.prova-res { font-size: 13px; font-weight: 600; color: var(--verde); }
 .prova-acoes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 h3.mes { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mudo); margin: 14px 0 4px; }
 h3.mes:first-of-type { margin-top: 2px; }
@@ -128,25 +128,25 @@ h3.mes:first-of-type { margin-top: 2px; }
 
 /* contagem regressiva (Meu treino) */
 .contagem { display: flex; align-items: center; gap: 16px; margin: -4px 0 18px; padding: 16px 20px; background: var(--cartao); border: 1px solid var(--linha); border-left: 4px solid var(--amarelo); border-radius: var(--r-lg); text-decoration: none; color: var(--tinta); }
-.contagem:hover { border-color: var(--amarelo); }
-.contagem .prova-data { background: var(--amarelo); color: #0a0a09; border-color: var(--amarelo); }
+.contagem:hover { border-color: var(--acento); }
+.contagem .prova-data { background: var(--amarelo); color: #0a0a09; border-color: var(--acento); }
 .contagem > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .contagem small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mudo); }
 .contagem b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
 .contagem span { color: var(--mudo); font-size: 13.5px; }
-.contagem > strong { font-size: clamp(36px, 4vw, 52px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--amarelo); text-align: right; font-variant-numeric: tabular-nums; }
+.contagem > strong { font-size: clamp(36px, 4vw, 52px); font-weight: 500; letter-spacing: -.04em; line-height: 1; color: var(--acento); text-align: right; font-variant-numeric: tabular-nums; }
 .contagem > strong small { display: block; font-size: 12px; letter-spacing: .08em; color: var(--mudo); }
 
 /* janela de aviso da prova */
 .aviso-prova { display: grid; gap: 14px; }
-.aviso-prova-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: var(--r-lg); background: #1d1d07; border: 1px solid #45450c; }
-.aviso-prova-item .prova-data { width: 64px; min-height: 68px; background: var(--amarelo); color: #0a0a09; border-color: var(--amarelo); }
+.aviso-prova-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px; border-radius: var(--r-lg); background: var(--amarelo-suave); border: 1px solid var(--amarelo-borda); }
+.aviso-prova-item .prova-data { width: 64px; min-height: 68px; background: var(--amarelo); color: #0a0a09; border-color: var(--acento); }
 .aviso-prova-item .prova-data b { font-size: 26px; }
 .aviso-prova-item h3 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 2px 0 6px; }
 .aviso-prova-item p { margin: 0 0 6px; }
-.aviso-tipo { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amarelo); }
+.aviso-tipo { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acento); }
 .aviso-conta { font-size: 15px; }
-.aviso-conta b { font-size: 28px; font-weight: 600; color: var(--amarelo); letter-spacing: -.03em; }
+.aviso-conta b { font-size: 28px; font-weight: 600; color: var(--acento); letter-spacing: -.03em; }
 .aviso-recado { font-style: italic; color: var(--mudo); }
 
 /* ---------- ritmos por zona ---------- */
@@ -160,7 +160,7 @@ h3.mes:first-of-type { margin-top: 2px; }
 @media (max-width: 760px) { .zonas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .form-zonas { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .rotulo-campos { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mudo); margin: 10px 0 8px; }
-.nota-ritmos { color: var(--amarelo); }
+.nota-ritmos { color: var(--acento); }
 .checks-alunos { max-height: 260px; overflow: auto; }
 
 /* ---------- gráficos de evolução ---------- */
@@ -168,12 +168,12 @@ h3.mes:first-of-type { margin-top: 2px; }
 .grafico { position: relative; }
 .grafico svg { display: block; width: 100%; height: auto; overflow: visible; }
 .grafico .alvo { cursor: default; outline: none; }
-.grafico .alvo.on, .grafico .alvo:focus-visible { fill: rgb(255 255 255 / .04); }
+.grafico .alvo.on, .grafico .alvo:focus-visible { fill: rgb(128 128 128 / .08); }
 .legenda-g { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 0 0 8px; font-size: 13px; }
 .legenda-g span { display: inline-flex; align-items: center; gap: 6px; }
 .legenda-g i { width: 12px; height: 12px; border-radius: 3px; }
 .legenda-g small { margin-left: auto; color: var(--mudo); }
-.dica { position: absolute; z-index: 5; transform: translateY(-100%); pointer-events: none; min-width: 150px; padding: 8px 10px; background: #0b0b0b; border: 1px solid var(--linha-forte); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); font-size: 12.5px; display: grid; gap: 3px; }
+.dica { position: absolute; z-index: 5; transform: translateY(-100%); pointer-events: none; min-width: 150px; padding: 8px 10px; background: var(--cartao); border: 1px solid var(--linha-forte); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / .5); font-size: 12.5px; display: grid; gap: 3px; }
 .dica b { font-weight: 600; color: var(--mudo); font-size: 11.5px; margin-bottom: 2px; }
 .dica span { display: flex; align-items: center; gap: 6px; }
 .dica i { width: 10px; height: 3px; border-radius: 2px; flex: none; }
@@ -183,7 +183,7 @@ h3.mes:first-of-type { margin-top: 2px; }
 .dica small { color: var(--mudo); }
 .tabela-g { margin-top: 8px; font-size: 13.5px; }
 .tabela-g summary { cursor: pointer; color: var(--mudo); min-height: 32px; display: inline-flex; align-items: center; }
-.tabela-g summary:hover { color: var(--amarelo); }
+.tabela-g summary:hover { color: var(--acento); }
 .numero-unico { display: grid; gap: 4px; margin: 10px 0; }
 .numero-unico b { font-size: 38px; font-weight: 500; letter-spacing: -.03em; }
 .numero-unico span { color: var(--mudo); }
@@ -194,10 +194,10 @@ h3.mes:first-of-type { margin-top: 2px; }
 .grade-modelos .barra-acoes { margin-top: auto; }
 .mini-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; font-size: 11.5px; color: var(--mudo); }
 .mini-semana span { padding: 6px 0; border-radius: 6px; background: var(--afundado); }
-.mini-semana span.t { background: #2c2c0a; color: var(--amarelo); font-weight: 600; }
+.mini-semana span.t { background: var(--amarelo-suave); color: var(--acento); font-weight: 600; }
 .lista-modelos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .modelo-opcao { display: grid; gap: 2px; width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--linha-forte); border-radius: var(--r-md); background: var(--afundado); cursor: pointer; }
-.modelo-opcao:hover, .modelo-opcao:focus-visible { border-color: var(--amarelo); }
+.modelo-opcao:hover, .modelo-opcao:focus-visible { border-color: var(--acento); }
 .modelo-opcao b { font-weight: 600; }
 .modelo-opcao small, .modelo-opcao span { color: var(--mudo); font-size: 13px; }
 .semana.so-ver .sessao { cursor: default; }
@@ -211,10 +211,10 @@ h3.mes:first-of-type { margin-top: 2px; }
 .fin-abas .aba.ativa { color: var(--tinta); }
 .kpi b small { font-size: .55em; font-weight: 500; color: var(--mudo); letter-spacing: 0; }
 a.kpi-link { text-decoration: none; color: inherit; }
-a.kpi-link:hover { border-color: var(--amarelo); }
+a.kpi-link:hover { border-color: var(--acento); }
 .fin-selo { display: inline-block; padding: 2px 8px; border-radius: var(--r-sm); font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--afundado); color: var(--mudo); }
 .fin-paga, .fin-ativa { background: var(--ok-fundo); color: var(--ok); }
-.fin-aberta, .fin-pausada { background: var(--amarelo-suave); color: var(--amarelo); }
+.fin-aberta, .fin-pausada { background: var(--amarelo-suave); color: var(--acento); }
 .fin-atrasada { background: var(--erro-fundo); color: var(--erro); }
 .fin-cancelada { background: var(--afundado); color: var(--mudo); text-decoration: line-through; }
 .fin-txt-atraso { color: var(--erro); font-weight: 600; }
@@ -224,7 +224,7 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .fin-cats li b { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .fin-cats li small { color: var(--mudo); text-align: right; font-variant-numeric: tabular-nums; }
 .fin-cat-barra { height: 10px; border-radius: 0 4px 4px 0; background: var(--afundado); overflow: hidden; }
-.fin-cat-barra i { display: block; height: 100%; background: var(--amarelo); border-radius: 0 4px 4px 0; }
+.fin-cat-barra i { display: block; height: 100%; background: var(--graf); border-radius: 0 4px 4px 0; }
 .fin-planos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .fin-planos .painel { margin: 0; display: flex; flex-direction: column; }
 .fin-plano.fora { opacity: .65; }
@@ -240,9 +240,9 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 /* ---------- níveis dos alunos (só treinador e administração veem) ---------- */
 .tag-nivel { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; vertical-align: middle; border: 1px solid currentColor; line-height: 1.6; }
 .tag-nivel::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.tag-nivel.n-iniciante { color: #a3e635; background: rgb(163 230 53 / .1); }
-.tag-nivel.n-intermediario { color: #8fb3ff; background: rgb(143 179 255 / .1); }
-.tag-nivel.n-avancado { color: #fb923c; background: rgb(251 146 60 / .1); }
+.tag-nivel.n-iniciante { color: var(--n-ini); background: color-mix(in srgb, var(--n-ini) 10%, transparent); }
+.tag-nivel.n-intermediario { color: var(--n-int); background: color-mix(in srgb, var(--n-int) 10%, transparent); }
+.tag-nivel.n-avancado { color: var(--n-ava); background: color-mix(in srgb, var(--n-ava) 10%, transparent); }
 .tag-nivel.n-sem, .tag-nivel.n-todos { color: var(--mudo); background: transparent; }
 .tela-topo p .tag-nivel { margin-left: 4px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -266,7 +266,7 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .pronto-cartao { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .pronto-cartao .painel-topo { gap: 8px; align-items: flex-start; }
 .pronto-cartao h3 { margin: 0; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: -.01em; color: var(--tinta); line-height: 1.3; }
-.pronto-resumo { margin: 0; font-size: 13px; font-weight: 600; color: var(--amarelo); }
+.pronto-resumo { margin: 0; font-size: 13px; font-weight: 600; color: var(--acento); }
 .pronto-desc { margin: 0; font-size: 13.5px; }
 .pronto-cartao .sessao { flex: 1; cursor: default; }
 .pronto-cartao .nota { margin: 0; }
@@ -276,12 +276,12 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 /* depoimentos para o site (Equipe, só administração) */
 .lista-depos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .lista-depos li { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 12px; }
-.lista-depos p { margin: 6px 0 0; color: #d4d4cf; max-width: 70ch; }
+.lista-depos p { margin: 6px 0 0; color: inherit; opacity: .85; max-width: 70ch; }
 .lista-depos .linha-botoes { display: flex; gap: 6px; flex: none; }
 @media (max-width: 640px) { .lista-depos li { flex-direction: column; } }
 
 /* turmas (treinador e administração) */
-.tag-turma { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; vertical-align: middle; line-height: 1.6; color: var(--texto); background: var(--afundado); border: 1px solid var(--linha-forte); }
+.tag-turma { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; white-space: nowrap; vertical-align: middle; line-height: 1.6; color: var(--tinta); background: var(--afundado); border: 1px solid var(--linha-forte); }
 .tag-turma::before { content: "#"; color: var(--mudo); font-weight: 700; }
 .selos .tag-turma { margin-right: 0; }
 .dd-turmas { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -291,7 +291,7 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .turma-topo h3 { font-size: 20px; margin: 0 0 2px; }
 .turma-topo p { margin: 0; font-size: 13.5px; }
 .turma-num { flex: none; font-size: 13px; color: var(--mudo); text-align: right; }
-.turma-num b { display: block; font-size: 26px; line-height: 1; color: var(--texto); font-variant-numeric: tabular-nums; }
+.turma-num b { display: block; font-size: 26px; line-height: 1; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .turma-membros { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1; align-content: start; }
 .turma-membros li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; }
 .turma-membros a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; min-width: 0; }
@@ -304,3 +304,11 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .checks-turma { margin-bottom: 6px; }
 .filtro-turma { flex-basis: 100%; }
 .turma-topo h3 { text-transform: none; letter-spacing: -.01em; }
+
+/* botão de tema no topo (o topo é escuro nos dois temas) */
+.btn-tema { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #3a3a37; border-radius: 10px; background: transparent; color: #f6f3ee; cursor: pointer; flex: none; }
+.btn-tema:hover { border-color: var(--amarelo); color: var(--amarelo); }
+.btn-tema svg { width: 18px; height: 18px; }
+.btn-tema .sol { display: none; }
+[data-tema="claro"] .btn-tema .sol { display: block; }
+[data-tema="claro"] .btn-tema .lua { display: none; }

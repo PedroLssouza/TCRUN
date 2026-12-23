@@ -5,7 +5,12 @@
 'use strict';
 
 const EVOL = {
-  COR: { plan: '#3d3d3a', feito: '#fdfd00', linha: '#fdfd00', grade: '#2a2a2a', texto: '#a3a3a3', fundo: '#151515' },
+  /* cores dos gráficos em cada tema (o claro usa dourado-escuro no lugar do amarelo, que some no branco) */
+  CORES: {
+    escuro: { plan: '#3d3d3a', feito: '#fdfd00', linha: '#fdfd00', grade: '#2a2a2a', texto: '#a3a3a3', fundo: '#151515', receita: '#fdfd00', despesa: '#5b8def' },
+    claro: { plan: '#d6d2c8', feito: '#8a7a00', linha: '#8a7a00', grade: '#e3ded5', texto: '#5e5d57', fundo: '#ffffff', receita: '#8a7a00', despesa: '#2f5bd3' }
+  },
+  get COR() { return EVOL.CORES[document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro']; },
 
   /* últimas n semanas com data que já começaram */
   semanas(alunoId, n = 12) {
