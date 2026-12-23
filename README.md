@@ -141,6 +141,13 @@ Treinadores e alunos não abrem esta área nem veem valores. Na ficha do aluno, 
 - **Exportar CSV** do mês, para o contador (abre no Excel).
 - A compra pelo site já entra como primeira mensalidade paga.
 
+### Página inicial (branch `layout-novo`)
+Nova página inicial com as cores e a logo da TCRUN, organizada em seções longas e títulos grandes: abertura, para quem é, como funciona, o app, dia da prova, **onde a gente treina**, **histórias de alunos**, indicação de plano pelo momento do corredor, planos com preço mensal em destaque, dúvidas e rodapé completo. O menu vira gaveta no celular.
+- **Locais e horários**: ficam em `js/dados/locais.js`. Os pontos de hoje são **exemplos**. Troque pelos reais e mude `EXEMPLO` para `false`, para tirar o aviso do site.
+- **Treino online para todo o Brasil**: aba própria na seção de locais.
+- **Histórias**: o aluno escreve o depoimento em *Minha conta* e autoriza o uso. Ele só aparece no site depois que a administração aprova em *Equipe*, com o primeiro nome e a inicial do sobrenome. Nada é inventado: sem depoimento aprovado, a seção fica escondida.
+- **Fotos**: os blocos gráficos (chevrons, números de prova, rota) podem ser trocados por fotos reais dos treinos.
+
 ### Dados de exemplo
 Na primeira vez que o sistema abre, ele cria a aluna Marina Souza com:
 - semanas de treino e o histórico de 6 semanas;
@@ -165,6 +172,7 @@ Esses dados podem ser apagados em **Dados e backup**.
   - aviso de pagamento atrasado;
   - cancelamento.
 - [ ] **Preços e planos reais** em `js/dados/planos.js`.
+- [ ] **Locais e horários reais** em `js/dados/locais.js` e fotos dos treinos na página inicial.
 - [ ] **Termos de uso e política de privacidade** revisados (LGPD), já que o sistema guarda dados de saúde (PAR-Q, dor, peso).
 - [ ] **Trocar as senhas das contas de teste** e desligar os dados de exemplo antes de abrir ao público.
 

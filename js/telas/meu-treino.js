@@ -92,6 +92,14 @@ const MEU = {
   },
 
 
+  /* depoimento do aluno para o site: só aparece lá depois que a administração aprova */
+  htmlDepoimento(a) {
+    const d = DB.todos('depoimentos').find(x => x.alunoId === a.id), st = d && { pendente: 'aguardando aprovação', aprovado: 'publicado no site', oculto: 'não publicado' }[d.status];
+    return '<section class="painel"><h2>Seu <em>depoimento</em></h2><p class="mudo">Conte em poucas frases como está sendo treinar com a TCRUN. Com a sua autorização, ele pode aparecer no site, com o seu primeiro nome e a inicial do sobrenome.</p>' +
+      '<textarea class="entrada" name="depoimento" rows="3" maxlength="400" aria-label="Seu depoimento">' + U.esc(d ? d.texto : '') + '</textarea>' +
+      '<div class="barra-acoes"><button type="button" class="btn pri" data-a="depoimento">' + (d ? 'Atualizar depoimento' : 'Enviar e autorizar no site') + '</button>' + (st ? '<span class="selo' + (d.status === 'aprovado' ? ' ok' : '') + '">' + st + '</span>' : '') + '</div></section>';
+  },
+
   /* ---------- minha conta (todos os perfis) ---------- */
   conta(el) {
     const u = CONTA.atual(), a = u.papel === 'aluno' ? MEU.aluno() : null, as = a && a.assinatura;
@@ -114,11 +122,19 @@ const MEU = {
       '<hr><h3>Trocar senha</h3><div class="form"><label class="campo"><span>Senha atual</span><input class="entrada" type="password" name="atual" autocomplete="current-password"></label>' +
       '<label class="campo"><span>Nova senha</span><input class="entrada" type="password" name="nova" autocomplete="new-password" minlength="6"></label></div>' +
       '<div class="barra-acoes"><button type="button" class="btn pri" data-a="senha">Salvar nova senha</button><span class="espaco"></span><button type="button" class="btn" data-a="sair">Sair da conta</button></div></section>' +
-      (assin || '<section class="painel"><h2>Sobre o <em>acesso</em></h2><p class="mudo">Protótipo: as contas ficam salvas neste navegador. Com o servidor de login ligado, o acesso passa a funcionar em qualquer aparelho.</p></section>') + '</div>';
+      (assin || '<section class="painel"><h2>Sobre o <em>acesso</em></h2><p class="mudo">Protótipo: as contas ficam salvas neste navegador. Com o servidor de login ligado, o acesso passa a funcionar em qualquer aparelho.</p></section>') + '</div>' + (a ? MEU.htmlDepoimento(a) : '');
     el.addEventListener('click', async e => {
       const b = e.target.closest('[data-a]');
       if (!b) return;
       if (b.dataset.a === 'sair') App.sair();
+      if (b.dataset.a === 'depoimento') {
+        const texto = $('[name="depoimento"]', el).value.trim();
+        if (texto.length < 20) return UI.aviso('Escreva pelo menos uma ou duas frases.', 'erro');
+        const ant = DB.todos('depoimentos').find(d => d.alunoId === a.id), partes = a.nome.replace(/\(.*\)/, '').trim().split(/\s+/);
+        const nome = partes[0] + (partes.length > 1 ? ' ' + partes[partes.length - 1][0] + '.' : '') + (a.exemplo ? ' (exemplo)' : '');
+        DB.salva('depoimentos', { ...(ant || {}), alunoId: a.id, nome, texto: texto.slice(0, 400), desde: String((a.assinatura && a.assinatura.desde) || a.criadoEm || U.hoje()).slice(0, 4), status: 'pendente' });
+        UI.aviso('Obrigado! Seu depoimento vai para a TCRUN aprovar antes de aparecer no site.'); Rotas.atualiza();
+      }
       if (b.dataset.a === 'senha') {
         const atual = $('[name="atual"]', el).value, nova = $('[name="nova"]', el).value;
         if (u.senha !== await CONTA.resumo(u.email, atual)) return UI.aviso('A senha atual não confere.', 'erro');

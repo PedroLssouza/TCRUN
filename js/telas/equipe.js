@@ -27,6 +27,7 @@ const EQUIPE = {
           '<select class="entrada seletor-curto" data-atribuir="' + U.esc(a.id) + '" aria-label="Treinador de ' + U.esc(a.nome) + '">' + EQUIPE.opcoesTreinador('') + '</select></li>').join('') + '</ul>'
         : '<p class="mudo">Todos os alunos têm treinador.</p>') + '</section>' +
 
+      EQUIPE.htmlDepoimentos() +
       '<section class="painel"><div class="painel-topo"><h2>Treinadores e <em>supervisores</em></h2></div><div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Nome</th><th>Perfil</th><th>E-mail</th><th class="num">Alunos</th><th>Situação</th><th></th></tr></thead><tbody>' +
       membros.map(m => {
         const n = alunos.filter(a => a.treinadorId === m.id).length;
@@ -52,6 +53,14 @@ const EQUIPE = {
       Rotas.atualiza();
     });
     el.addEventListener('click', async e => {
+      const dp = e.target.closest('[data-depo]');
+      if (dp) {
+        const d = DB.pega('depoimentos', dp.closest('[data-depo-id]').dataset.depoId);
+        if (dp.dataset.depo === 'excluir') { if (await UI.confirma('Excluir o depoimento de ' + d.nome + '?', 'Excluir', true)) DB.remove('depoimentos', d.id); }
+        else DB.salva('depoimentos', { ...d, status: dp.dataset.depo });
+        UI.aviso(dp.dataset.depo === 'aprovado' ? 'Depoimento publicado no site.' : dp.dataset.depo === 'oculto' ? 'Depoimento tirado do site.' : 'Depoimento excluído.');
+        Rotas.atualiza(); return;
+      }
       const b = e.target.closest('[data-a]');
       if (!b) return;
       const id = b.closest('[data-membro]') && b.closest('[data-membro]').dataset.membro, m = id && DB.pega('usuarios', id);
@@ -68,6 +77,17 @@ const EQUIPE = {
         Rotas.atualiza();
       }
     });
+  },
+
+  /* depoimentos que os alunos enviaram em Minha conta: a administração decide o que vai para o site */
+  htmlDepoimentos() {
+    const ds = DB.todos('depoimentos').sort((a, b) => (a.status === 'pendente' ? 0 : 1) - (b.status === 'pendente' ? 0 : 1) || (b.alteradoEm || '').localeCompare(a.alteradoEm || ''));
+    const pend = ds.filter(d => d.status === 'pendente').length, rot = { pendente: ['aguardando', 'alerta'], aprovado: ['no site', 'ok'], oculto: ['fora do site', ''] };
+    return '<section class="painel"><div class="painel-topo"><h2>Depoimentos para o <em>site</em></h2>' + (pend ? '<span class="selo alerta">' + pend + ' aguardando</span>' : '') + '</div>' +
+      (ds.length ? '<ul class="lista-depos">' + ds.map(d => '<li data-depo-id="' + U.esc(d.id) + '"><div><b>' + U.esc(d.nome) + '</b> <span class="selo ' + rot[d.status][1] + '">' + rot[d.status][0] + '</span><p>“' + U.esc(d.texto) + '”</p></div>' +
+        '<span class="linha-botoes">' + (d.status !== 'aprovado' ? '<button type="button" class="btn sm pri" data-depo="aprovado">Publicar</button>' : '<button type="button" class="btn sm" data-depo="oculto">Tirar do site</button>') +
+        '<button type="button" class="btn sm perigo-txt" data-depo="excluir">Excluir</button></span></li>').join('') + '</ul>'
+        : '<p class="mudo">Quando os alunos enviarem depoimentos em Minha conta, eles aparecem aqui para você publicar na seção Histórias do site.</p>') + '</section>';
   },
 
   editar(m) {

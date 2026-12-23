@@ -3,70 +3,96 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TCRUN · Assessoria de corrida em São Luís</title>
-<meta name="description" content="TCRUN, assessoria de corrida em São Luís: planilha individual, acompanhamento do treinador e o treino do dia no app.">
+<title>TCRUN · Assessoria de corrida · São Luís e todo o Brasil</title>
+<meta name="description" content="TCRUN, assessoria de corrida: planilha individual com treinador, treino do dia no app, treinos coletivos em São Luís e acompanhamento online em todo o Brasil.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body class="home">
 <a class="so-leitor" href="#conteudo">Pular para o conteúdo</a>
-<header class="s-topo">
+<header class="s-topo h-topo">
   <a class="s-marca" href="index.html" aria-label="TCRUN, página inicial">
     <span class="s-cubo"><img src="img/tcrun-cubo.png" alt=""></span>
     <img class="s-nome" src="img/tcrun-wordmark.png" alt="TCRUN · Performance e Saúde">
   </a>
-  <nav class="s-nav" aria-label="Seções">
-    <a href="#como">Como funciona</a><a href="#app">O app</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>
+  <nav class="s-nav h-nav" id="menu" aria-label="Seções">
+    <a href="#como">Como funciona</a><a href="#locais">Onde treinamos</a><a href="#historias" data-so-com-historias>Histórias</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a>
   </nav>
   <div class="s-acoes" id="acoes-topo">
     <a class="btn btn-entrar" href="entrar.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg><span>Entrar</span></a>
-    <a class="btn pri" href="#planos">Quero treinar</a>
+    <a class="btn pri" href="#planos">Quero correr</a>
   </div>
+  <button type="button" class="h-menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </header>
 
 <main id="conteudo">
-  <section class="s-hero">
-    <div>
-      <span class="s-olho">Assessoria de corrida em São Luís</span>
-      <h1>Corra com um treino <span class="destaque">feito para você.</span></h1>
-      <p class="s-lead">Planilha individual, acompanhamento do treinador e o treino do dia no seu celular.</p>
-      <div class="s-botoes">
-        <a class="btn pri lg" href="#planos">Ver planos <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn lg" href="#como">Como funciona</a>
-      </div>
+  <!-- 1. abertura -->
+  <section class="h-hero" aria-labelledby="h-hero">
+    <div class="h-hero-fundo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="h-hero-txt">
+      <span class="h-pill"><span class="h-ponto"></span>São Luís · presencial &nbsp;|&nbsp; Brasil inteiro · online</span>
+      <h1 id="h-hero">Seu treino.<br>Sua corrida.<br><span class="h-amarelo">Com a gente,<br>de onde você estiver.</span></h1>
+      <p class="h-lead">Planilha individual montada por um treinador de verdade, o treino do dia no app e uma equipe que corre junto. Em São Luís ou em qualquer cidade do país.</p>
+      <div class="s-botoes"><a class="btn pri lg" href="#planos">Quero correr com a TCRUN <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn lg" href="#como">Como funciona</a></div>
     </div>
-    <div class="s-hero-dir">
-      <div class="s-cartao" role="img" aria-label="Exemplo de treino: 5 km na zona 2, leve, no ritmo de 6 minutos e 10 segundos por quilômetro">
-        <div class="linha"><span>EXEMPLO DE TREINO</span><span>ZONA 2 · LEVE</span></div>
-        <b><span data-ritmo="370">6'10"</span><small>/km</small></b>
-        <div class="s-barras"><i style="height:30%"></i><i class="on" style="height:56%"></i><i style="height:42%"></i><i style="height:74%"></i><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i></div>
-        <div class="fatos"><span><strong>5 km</strong>distância</span><span><strong>31 min</strong>tempo</span><span><strong>Z2</strong>intensidade</span></div>
+    <ul class="h-fatos" aria-label="O que você recebe">
+      <li><b>100%</b><span>planilha individual</span></li>
+      <li><b>1:1</b><span>treinador que acompanha você</span></li>
+      <li><b>App</b><span>treino do dia no celular</span></li>
+      <li><b>BR</b><span>online em todo o país</span></li>
+    </ul>
+  </section>
+
+  <div class="s-faixa" aria-hidden="true" data-frase="Treino com método · Performance e saúde · São Luís e todo o Brasil · "><div></div></div>
+
+  <!-- 2. quem corre aqui -->
+  <section class="h-sec h-quem" aria-labelledby="h-quem">
+    <div class="rv">
+      <span class="h-olho">Quem corre com a gente</span>
+      <h2 id="h-quem" class="h-titulo">Do primeiro quilômetro<br>à <span class="h-amarelo">linha de chegada.</span></h2>
+      <div class="h-mosaico" aria-hidden="true">
+        <div class="h-tile t-escuro"><b>0</b><span>km · do zero</span></div>
+        <div class="h-tile t-amarelo"><b>5K</b><span>primeira prova</span></div>
+        <div class="h-tile t-chevron"></div>
+        <div class="h-tile t-escuro"><b>10K</b><span>baixar o tempo</span></div>
       </div>
+      <p class="h-frase">Pra quem <b>nunca correu</b>, pra quem <b>parou</b> e quer voltar, pra quem <b>corre sozinho</b> e quer método.</p>
+      <div class="h-mosaico" aria-hidden="true">
+        <div class="h-tile t-linha"><b>21K</b><span>meia maratona</span></div>
+        <div class="h-tile t-escuro t-rota"></div>
+        <div class="h-tile t-amarelo"><b>42K</b><span>a primeira maratona</span></div>
+        <div class="h-tile t-escuro"><b>Z1–Z5</b><span>ritmos por zona</span></div>
+      </div>
+      <p class="h-frase">E pra quem quer <b>baixar o tempo</b> dos 10 km, encarar a <b>primeira meia</b> ou chegar inteiro na <b>maratona</b>.</p>
+      <a class="btn pri lg" href="#perfil">Qual é o seu momento?</a>
     </div>
   </section>
 
-  <div class="s-faixa" aria-hidden="true" data-frase="Treino com método · Performance e saúde · São Luís · "><div></div></div>
-
-  <section class="s-sec" id="como" aria-labelledby="h-como">
+  <!-- 3. como funciona -->
+  <section class="h-sec" id="como" aria-labelledby="h-como">
     <div class="rv">
-      <h2 id="h-como">Como funciona</h2>
-      <ol class="s-passos">
-        <li><span aria-hidden="true">1</span><b><span class="so-leitor">Passo 1: </span>Assine</b><p>Escolha o plano, conte seu objetivo e pague por Pix ou cartão.</p></li>
-        <li><span aria-hidden="true">2</span><b><span class="so-leitor">Passo 2: </span>Treinador</b><p>Um treinador da TCRUN fica com você e monta sua planilha individual.</p></li>
-        <li><span aria-hidden="true">3</span><b><span class="so-leitor">Passo 3: </span>Treino no app</b><p>Você abre o app e vê o treino do dia: distância, ritmo, zona e o recado do treinador.</p></li>
-        <li><span aria-hidden="true">4</span><b><span class="so-leitor">Passo 4: </span>Evolução</b><p>O treinador ajusta a carga e prepara você para a sua prova.</p></li>
+      <span class="h-olho">Como funciona</span>
+      <h2 id="h-como" class="h-titulo">Quatro passos e você <span class="h-amarelo">já está correndo.</span></h2>
+      <ol class="s-passos h-passos">
+        <li><span aria-hidden="true">01</span><b><span class="so-leitor">Passo 1: </span>Conte sobre você</b><p>Na assinatura você diz seu objetivo, sua experiência e responde às perguntas de saúde.</p></li>
+        <li><span aria-hidden="true">02</span><b><span class="so-leitor">Passo 2: </span>Planilha sob medida</b><p>Seu treinador monta a semana com os seus ritmos por zona, do seu nível.</p></li>
+        <li><span aria-hidden="true">03</span><b><span class="so-leitor">Passo 3: </span>Treino no app</b><p>Abriu o celular, está lá: distância, ritmo, zona e o recado do treinador.</p></li>
+        <li><span aria-hidden="true">04</span><b><span class="so-leitor">Passo 4: </span>Retorno e ajuste</b><p>Você registra como foi, o treinador lê e ajusta a carga toda semana.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="s-sec" id="app" aria-labelledby="h-app">
+  <!-- 4. o app -->
+  <section class="h-sec" id="app" aria-labelledby="h-app">
     <div class="s-app rv">
       <div>
-        <h2 id="h-app">Seu treino no <span class="destaque">bolso.</span></h2>
+        <span class="h-olho">O app</span>
+        <h2 id="h-app" class="h-titulo">Seu treino<br><span class="h-amarelo">no bolso.</span></h2>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Treino de hoje em destaque</b><span>Abriu o app, já sabe o que fazer: aquecimento, parte principal e desaquecimento.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>A semana inteira</b><span>Segunda a domingo, com km e tempo da semana e os dias de descanso.</span></div></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Provas e evolução</b><span>Contagem para a sua prova, aviso quando o treinador marca uma nova e seus km por semana.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Treino de hoje em destaque</b><span>Aquecimento, parte principal e desaquecimento, com o ritmo de cada zona.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Conte como foi</b><span>Feito, parcial ou não fiz, esforço e dor: o treinador vê tudo.</span></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Provas e evolução</b><span>Contagem para a sua prova e seus km por semana em gráfico.</span></div></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg><div><b>Fortalecimento e mobilidade</b><span>Séries, repetições e carga de cada exercício.</span></div></li>
         </ul>
       </div>
@@ -80,42 +106,125 @@
     </div>
   </section>
 
-  <section class="s-slogan"><p class="rv">Treine certo.<br><span class="destaque">Chegue mais longe.</span></p></section>
+  <!-- 5. dia da prova -->
+  <section class="h-sec h-prova" aria-labelledby="h-prova">
+    <div class="h-split rv">
+      <div>
+        <span class="h-olho">No dia da prova</span>
+        <h2 id="h-prova" class="h-titulo">A gente prepara.<br><span class="h-amarelo">Você completa.</span></h2>
+        <p class="h-texto">O treinador marca a sua prova no calendário, você recebe o aviso no app e a planilha vai sendo ajustada semana a semana até a largada. Estratégia de ritmo, recado no dia e o resultado registrado na sua evolução.</p>
+        <ul class="h-checks">
+          <li>Contagem regressiva para a prova alvo</li>
+          <li>Ritmos calculados pelo seu teste</li>
+          <li>Polimento nas semanas finais</li>
+        </ul>
+        <a class="btn pri lg" href="#planos">Quero me preparar</a>
+      </div>
+      <div class="h-peito" aria-hidden="true">
+        <div class="h-peito-topo"><span>TCRUN</span><span>21K</span></div>
+        <b>2026</b>
+        <div class="h-peito-pe"><span>Meia maratona</span><span>Largada 05:30</span></div>
+        <i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+  </section>
 
-  <section class="s-sec" id="planos" aria-labelledby="h-planos">
+  <!-- 6. onde a gente treina -->
+  <section class="h-sec h-locais" id="locais" aria-labelledby="h-locais">
     <div class="rv">
-      <h2 id="h-planos">Planos</h2>
-      <p class="mudo" style="font-size:18px;margin-bottom:34px">Assine pelo site e entre no app assim que o pagamento for aprovado.</p>
-      <div class="s-planos" id="lista-planos"></div>
+      <span class="h-olho">Onde a gente treina</span>
+      <h2 id="h-locais" class="h-titulo">Corra junto em São Luís.<br><span class="h-amarelo">Ou de qualquer lugar do Brasil.</span></h2>
+      <div class="h-abas" role="tablist" aria-label="Tipo de treino">
+        <button type="button" role="tab" id="aba-pres" aria-selected="true" aria-controls="painel-pres">Presencial · <span id="cidade-locais">São Luís</span></button>
+        <button type="button" role="tab" id="aba-online" aria-selected="false" aria-controls="painel-online" tabindex="-1">Online · todo o Brasil</button>
+      </div>
+      <div id="painel-pres" role="tabpanel" aria-labelledby="aba-pres">
+        <div class="h-locais-grade" id="lista-locais"></div>
+        <p class="h-aviso" id="aviso-locais" hidden>Locais e horários de exemplo. A TCRUN atualiza com os pontos de treino reais.</p>
+      </div>
+      <div id="painel-online" role="tabpanel" aria-labelledby="aba-online" hidden>
+        <div class="h-online">
+          <div class="h-mapa" aria-hidden="true"><span style="--x:30%;--y:22%">Manaus</span><span style="--x:72%;--y:30%">São Luís</span><span style="--x:84%;--y:44%">Recife</span><span style="--x:62%;--y:52%">Brasília</span><span style="--x:70%;--y:70%">São Paulo</span><span style="--x:56%;--y:86%">Porto Alegre</span></div>
+          <div>
+            <h3>O mesmo acompanhamento, <span class="h-amarelo">em qualquer cidade.</span></h3>
+            <p class="h-texto">Seu treinador monta a planilha, você treina onde mora e registra no app. Ele lê o retorno e ajusta a semana. Sem precisar estar em São Luís.</p>
+            <ul class="h-checks"><li>Planilha individual com ritmos por zona</li><li>Retorno do treinador a cada treino registrado</li><li>Visitando São Luís? Treine com a turma nos pontos presenciais</li></ul>
+            <a class="btn pri lg" href="#planos">Correr online com a TCRUN</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. histórias (depoimentos aprovados pela administração no app) -->
+  <section class="h-sec h-historias" id="historias" aria-labelledby="h-historias" hidden>
+    <div class="rv">
+      <span class="h-olho">Histórias</span>
+      <h2 id="h-historias" class="h-titulo">Quem treina, <span class="h-amarelo">conta.</span></h2>
+      <div class="h-depos" id="lista-depoimentos"></div>
+    </div>
+  </section>
+
+  <!-- 8. onde você está hoje -->
+  <section class="h-sec" id="perfil" aria-labelledby="h-perfil">
+    <div class="rv">
+      <span class="h-olho">Onde você está hoje?</span>
+      <h2 id="h-perfil" class="h-titulo">Escolha o seu momento.<br><span class="h-amarelo">A gente indica o plano.</span></h2>
+      <div class="h-perfis">
+        <article class="h-perfil"><span class="h-perfil-num">01</span><h3>Estou começando</h3><p>Nunca corri ou estou voltando depois de um tempo parado. Quero começar sem me machucar.</p><button type="button" class="btn largo" data-perfil="essencial">Ver plano indicado</button></article>
+        <article class="h-perfil"><span class="h-perfil-num">02</span><h3>Já corro</h3><p>Corro por conta própria e quero método, ritmos certos e alguém olhando meus treinos.</p><button type="button" class="btn largo" data-perfil="performance">Ver plano indicado</button></article>
+        <article class="h-perfil"><span class="h-perfil-num">03</span><h3>Tenho uma prova</h3><p>Quero baixar meu tempo ou completar a primeira meia ou maratona com preparação completa.</p><button type="button" class="btn largo" data-perfil="trimestral">Ver plano indicado</button></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. planos -->
+  <section class="h-sec h-planos-sec" id="planos" aria-labelledby="h-planos">
+    <div class="rv">
+      <span class="h-olho">Planos</span>
+      <h2 id="h-planos" class="h-titulo">Escolha seu plano <span class="h-amarelo">e comece hoje.</span></h2>
+      <p class="h-texto">Presencial em São Luís ou online em qualquer cidade: o preço é o mesmo. Pague por Pix ou cartão e entre no app assim que o pagamento for aprovado.</p>
+      <div class="h-planos" id="lista-planos"></div>
       <p class="s-nota">Sem fidelidade no plano mensal. Dúvidas? Fale com a gente no <a href="https://www.instagram.com/tcrunoficial/" target="_blank" rel="noopener">Instagram @tcrunoficial</a>.</p>
     </div>
   </section>
 
-  <section class="s-sec" id="perguntas" aria-labelledby="h-perguntas">
-    <div class="rv s-faq">
-      <h2 id="h-perguntas">Perguntas frequentes</h2>
-      <details><summary>Preciso ter relógio?</summary><p>Não. O treino do dia aparece no app com distância, tempo, ritmo e zona. Se você tiver relógio, melhor ainda para acompanhar o ritmo.</p></details>
+  <!-- 10. dúvidas -->
+  <section class="h-sec" id="duvidas" aria-labelledby="h-duvidas">
+    <div class="rv s-faq h-faq">
+      <span class="h-olho">Dúvidas</span>
+      <h2 id="h-duvidas" class="h-titulo">Perguntas <span class="h-amarelo">frequentes.</span></h2>
+      <details><summary>Não moro em São Luís. Posso treinar com a TCRUN?</summary><p>Pode. No online você recebe a mesma planilha individual e o mesmo acompanhamento do treinador, e treina onde mora. Se vier a São Luís, é só aparecer num dos pontos presenciais.</p></details>
       <details><summary>Nunca corri. Posso começar?</summary><p>Pode. A planilha começa do seu nível, com caminhada e corrida intercaladas, se for preciso.</p></details>
-      <details><summary>Quem monta o meu treino?</summary><p>Um treinador da TCRUN. Depois da assinatura, a equipe escolhe o treinador que vai acompanhar você, e ele monta sua semana.</p></details>
+      <details><summary>Preciso ter relógio?</summary><p>Não. O treino do dia aparece no app com distância, tempo, ritmo e zona. Se você tiver relógio, melhor ainda para acompanhar o ritmo.</p></details>
+      <details><summary>Quem monta o meu treino e como falo com ele?</summary><p>Um treinador da TCRUN. Depois da assinatura, a equipe escolhe quem vai acompanhar você. A cada treino você registra como foi no app, e ele lê e ajusta a sua semana.</p></details>
       <details><summary>Como funciona o pagamento?</summary><p>Pix ou cartão de crédito, aqui no site. Assim que o pagamento é aprovado, sua conta é criada e você já entra no app.</p></details>
       <details><summary>E se eu tiver alguma condição de saúde?</summary><p>Na assinatura você responde algumas perguntas de saúde. Se alguma resposta for "Sim", a TCRUN fala com você sobre a liberação médica antes de começar.</p></details>
     </div>
   </section>
 
-  <section class="s-fim">
+  <!-- 11. fechamento -->
+  <section class="s-fim h-fim">
     <div class="rv">
       <div class="s-cubo"><img src="img/tcrun-cubo.png" alt=""></div>
-      <h2>Seu próximo treino <span class="destaque">começa aqui.</span></h2>
-      <p>Performance e saúde.</p>
-      <div class="s-botoes"><a class="btn pri lg" href="#planos">Quero treinar</a><a class="btn lg" href="https://www.instagram.com/tcrunoficial/" target="_blank" rel="noopener">@tcrunoficial</a></div>
+      <h2>Bora pro próximo treino?<br>Ele <span class="destaque">começa aqui.</span></h2>
+      <p>Performance e saúde, em São Luís e em todo o Brasil.</p>
+      <div class="s-botoes"><a class="btn pri lg" href="#planos">Quero correr com a TCRUN</a><a class="btn lg" href="https://www.instagram.com/tcrunoficial/" target="_blank" rel="noopener">@tcrunoficial</a></div>
     </div>
   </section>
 </main>
 
-<footer class="s-rodape">
-  <img class="s-nome" src="img/tcrun-wordmark.png" alt="TCRUN">
-  <span>Performance e Saúde · São Luís — MA</span>
-  <nav aria-label="Rodapé"><button type="button" data-termos>Termos e privacidade</button><a href="entrar.html">Área da equipe</a></nav>
+<footer class="h-rodape">
+  <div class="h-rodape-grade">
+    <div>
+      <img class="s-nome" src="img/tcrun-wordmark.png" alt="TCRUN">
+      <p class="mudo">Assessoria de corrida. Performance e saúde.</p>
+    </div>
+    <nav aria-label="Seções"><b>A TCRUN</b><a href="#como">Como funciona</a><a href="#locais">Onde treinamos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+    <nav aria-label="Onde"><b>Onde</b><span>São Luís — MA · presencial</span><span>Todo o Brasil · online</span></nav>
+    <nav aria-label="Contato e acesso"><b>Contato</b><a href="https://www.instagram.com/tcrunoficial/" target="_blank" rel="noopener">Instagram @tcrunoficial</a><a href="entrar.html">Entrar no app</a><button type="button" data-termos>Termos e privacidade</button></nav>
+  </div>
+  <p class="h-rodape-pe">© <span id="ano">2026</span> TCRUN · Performance e Saúde</p>
 </footer>
 
 <dialog id="termos" class="s-caixa" style="max-width:640px;color:var(--texto)">
@@ -129,6 +238,7 @@
 <script src="js/nucleo/banco.js"></script>
 <script src="js/nucleo/sessao.js"></script>
 <script src="js/dados/planos.js"></script>
+<script src="js/dados/locais.js"></script>
 <script src="js/site/site.js"></script>
 </body>
 </html>

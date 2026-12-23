@@ -41,7 +41,15 @@ const EXEMPLO = {
 
   /* exemplo, versão 2: ritmos, histórico de peso, provas, 6 semanas passadas com registros e 2 modelos.
      Roda uma vez, também em navegadores que já tinham o exemplo antigo. */
-  atualizar() { EXEMPLO.v2(); EXEMPLO.financeiro(); },
+  atualizar() { EXEMPLO.v2(); EXEMPLO.financeiro(); EXEMPLO.depoimento(); },
+
+  /* um depoimento aprovado da aluna de exemplo, para a seção Histórias do site não ficar vazia na demonstração */
+  depoimento() {
+    const a = DB.todos('alunos').find(x => x.exemplo);
+    if (!a || a.exemploDepo) return;
+    DB.dados.alunos[a.id] = { ...a, exemploDepo: true };
+    DB.salva('depoimentos', { alunoId: a.id, nome: 'Marina S. (exemplo)', texto: 'Comecei sem saber o meu ritmo e hoje sei exatamente o que fazer em cada treino. O app com o treino do dia e o retorno do treinador fizeram toda a diferença.', desde: String(a.criadoEm || U.hoje()).slice(0, 4), status: 'aprovado', exemplo: true });
+  },
 
   v2() {
     const a = DB.todos('alunos').find(x => x.exemplo);
@@ -124,6 +132,7 @@ const EXEMPLO = {
     for (const r of DB.todos('registros')) if (ids.has(r.alunoId)) delete DB.dados.registros[r.id];
     for (const p of DB.todos('provas')) if (ids.has(p.alunoId)) delete DB.dados.provas[p.id];
     for (const c of DB.todos('cobrancas')) if (ids.has(c.alunoId)) delete DB.dados.cobrancas[c.id];
+    for (const d of DB.todos('depoimentos')) if (ids.has(d.alunoId)) delete DB.dados.depoimentos[d.id];
     for (const c of ['alunos', 'semanas', 'despesas']) for (const r of DB.todos(c)) if (r.exemplo) delete DB.dados[c][r.id];
     DB.gravar();
   }

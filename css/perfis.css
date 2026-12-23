@@ -272,3 +272,10 @@ a.kpi-link:hover { border-color: var(--amarelo); }
 .pronto-cartao .nota { margin: 0; }
 .pronto-cartao .barra-acoes { margin-top: auto; }
 .dia-acoes { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* depoimentos para o site (Equipe, só administração) */
+.lista-depos { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.lista-depos li { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; padding: 14px 16px; border: 1px solid var(--linha); border-radius: 12px; }
+.lista-depos p { margin: 6px 0 0; color: #d4d4cf; max-width: 70ch; }
+.lista-depos .linha-botoes { display: flex; gap: 6px; flex: none; }
+@media (max-width: 640px) { .lista-depos li { flex-direction: column; } }

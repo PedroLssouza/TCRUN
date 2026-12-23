@@ -5,17 +5,68 @@
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const seta = '<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  /* planos: cada botão leva para a compra com o plano escolhido */
-  $('#lista-planos').innerHTML = PLANOS.map(p => '<article class="s-plano' + (p.destaque ? ' destaque-plano' : '') + '">' +
-    (p.destaque ? '<span class="selo-plano">Mais escolhido</span>' : '') +
-    '<small>' + (p.periodo === 'mês' ? 'Mensal' : p.periodo === 'trimestre' ? 'Trimestral' : U.esc(p.periodo)) + '</small>' +
-    '<h3>' + U.esc(p.nome) + '</h3><p class="s-preco">' + DINHEIRO(p.preco) + '<small> /' + U.esc(p.periodo) + '</small></p>' +
-    '<ul>' + p.inclui.map(x => '<li>' + U.esc(x) + '</li>').join('') + '</ul>' +
-    '<a class="btn ' + (p.destaque ? 'pri' : '') + ' largo" href="assinar.html?plano=' + encodeURIComponent(p.id) + '">Assinar ' + U.esc(p.nome) + ' ' + seta + '</a></article>').join('');
+  /* planos: preço por mês em destaque, total do período e o valor por dia; cada botão leva para a compra */
+  const periodoNome = p => ({ 'mês': 'Mensal', trimestre: 'Trimestral', semestre: 'Semestral', ano: 'Anual' }[p.periodo] || p.periodo);
+  const lista = $('#lista-planos');
+  if (lista) lista.innerHTML = PLANOS.map(p => {
+    const meses = p.meses || 1, mensal = p.preco / meses, [reais, cent] = mensal.toFixed(2).split('.');
+    return '<article class="h-plano' + (p.destaque ? ' destaque-plano' : '') + '" data-plano="' + U.esc(p.id) + '">' +
+      (p.destaque ? '<span class="h-selo">Mais escolhido</span>' : '') +
+      '<span class="h-plano-periodo">' + U.esc(periodoNome(p)) + '</span><h3>' + U.esc(p.nome) + '</h3>' +
+      '<p class="h-preco"><small>R$</small><b>' + Number(reais).toLocaleString('pt-BR') + '</b><span>,' + cent + '<br>/mês</span></p>' +
+      '<p class="h-preco-sub">' + (meses > 1 ? DINHEIRO(p.preco) + ' no ' + U.esc(p.periodo) + ' · ' : '') + 'cerca de ' + DINHEIRO(p.preco / (meses * 30)) + ' por dia</p>' +
+      '<ul>' + (p.inclui || []).map(x => '<li>' + U.esc(x) + '</li>').join('') + '<li>Presencial em São Luís ou online</li></ul>' +
+      '<a class="btn ' + (p.destaque ? 'escuro' : 'pri') + ' lg largo" href="assinar.html?plano=' + encodeURIComponent(p.id) + '">Quero o ' + U.esc(p.nome) + ' ' + seta + '</a></article>';
+  }).join('');
+
+  /* "onde você está hoje": destaca o plano indicado e rola até ele */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-perfil]');
+    if (!b) return;
+    const alvo = $('.h-plano[data-plano="' + CSS.escape(b.dataset.perfil) + '"]') || $('.h-plano.destaque-plano') || $('.h-plano');
+    $$('.h-plano').forEach(x => x.classList.toggle('indicado', x === alvo));
+    $('#planos').scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
+  });
+
+  /* onde a gente treina: um cartão por ponto, com os horários; abas presencial / online */
+  const grade = $('#lista-locais');
+  if (grade && typeof LOCAIS !== 'undefined') {
+    $('#cidade-locais').textContent = LOCAIS.cidade.split(' —')[0];
+    grade.innerHTML = LOCAIS.pontos.map((l, i) => '<article class="h-local" tabindex="0"><div class="h-local-capa c' + (i % 3) + '" aria-hidden="true"><span>' + U.esc(l.tipo) + '</span></div>' +
+      '<div class="h-local-txt"><h3>' + U.esc(l.nome) + '</h3><p class="mudo">' + U.esc(l.bairro) + ' · ' + U.esc(LOCAIS.cidade) + '</p>' +
+      '<ul>' + l.horarios.map(([dias, hora, o]) => '<li><b>' + U.esc(hora) + '</b><span>' + U.esc(dias) + '<small>' + U.esc(o) + '</small></span></li>').join('') + '</ul></div></article>').join('');
+    $('#aviso-locais').hidden = !LOCAIS.EXEMPLO;
+  }
+  const abas = $$('.h-abas [role=tab]');
+  const escolhe = aba => abas.forEach(a => { const on = a === aba; a.setAttribute('aria-selected', on); a.tabIndex = on ? 0 : -1; $('#' + a.getAttribute('aria-controls')).hidden = !on; });
+  abas.forEach((a, i) => {
+    a.addEventListener('click', () => escolhe(a));
+    a.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length]; escolhe(n); n.focus(); } });
+  });
+
+  /* menu no celular */
+  const mb = $('.h-menu-btn'), menu = $('#menu');
+  if (mb) {
+    const abre = on => { document.body.classList.toggle('menu-aberto', on); mb.setAttribute('aria-expanded', on); mb.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu'); };
+    mb.addEventListener('click', () => abre(!document.body.classList.contains('menu-aberto')));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) abre(false); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') abre(false); });
+  }
+  const ano = $('#ano'); if (ano) ano.textContent = new Date().getFullYear();
 
   /* quem já entrou vê "Abrir o app" no lugar de "Entrar" */
   DB.carregar();
   const u = CONTA.atual();
+
+  /* histórias: só os depoimentos que a administração aprovou no app */
+  const depos = DB.todos('depoimentos').filter(d => d.status === 'aprovado').sort((a, b) => (b.criadoEm || '').localeCompare(a.criadoEm || '')).slice(0, 6);
+  const secH = $('#historias');
+  if (secH) {
+    secH.hidden = !depos.length;
+    $$('[data-so-com-historias]').forEach(x => { x.hidden = !depos.length; });
+    $('#lista-depoimentos').innerHTML = depos.map(d => '<figure class="h-depo"><span class="h-aspas" aria-hidden="true">“</span><blockquote>' + U.esc(d.texto) + '</blockquote>' +
+      '<figcaption><span class="avatar-h">' + U.esc(U.iniciais(d.nome)) + '</span><span><b>' + U.esc(d.nome) + '</b><small>' + U.esc([d.desde ? 'Aluno desde ' + d.desde : '', d.modalidade || ''].filter(Boolean).join(' · ')) + '</small></span></figcaption></figure>').join('');
+  }
   if (u) {
     $('#acoes-topo').innerHTML = '<a class="btn pri" href="app.html">Abrir o app ' + seta + '</a>';
   }
