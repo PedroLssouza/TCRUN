@@ -99,7 +99,7 @@ const SEMANA = {
         '<header><h3><span class="dia-longo">' + nome + '</span><span class="dia-curto">' + curto + '</span>' + (W.inicio ? ' <span class="dia-data">' + TRE.faixa(TRE.dataDoDia(W.inicio, k)).slice(0, 5) + '</span>' : '') + (k === hoje ? ' <small>hoje</small>' : '') + '</h3>' +
         (v.km ? '<span class="dia-vol">' + U.nf(v.km, 1) + ' km</span>' : '') + '</header>' +
         (d.sessoes.length ? d.sessoes.map((s, i) => SEMANA.htmlSessao(s, i, null, modelo ? null : W, k)).join('') : '<p class="dia-livre">Descanso</p>') +
-        '<div class="dia-acoes nao-imprime"><button type="button" class="btn sm" data-a="add-sessao">+ Sessão</button>' +
+        '<div class="dia-acoes nao-imprime"><button type="button" class="btn sm" data-a="add-sessao">+ Sessão</button><button type="button" class="btn sm" data-a="add-pronto" title="Escolher da biblioteca de treinos prontos">+ Treino pronto</button>' +
         (d.sessoes.length ? '<button type="button" class="btn sm" data-a="copiar-dia" title="Copiar as sessões deste dia para outros dias">Copiar dia</button>' : '') + '</div></section>';
     }).join('');
   },
@@ -129,13 +129,14 @@ const SEMANA = {
       (s.obs ? '<span class="sessao-obs">' + U.esc(s.obs) + '</span>' : '') + real + fecha;
   },
 
-  /* ---------- editor de sessão ---------- */
-  editar(dia, idx) {
-    const W = SEMANA.W, nova = idx == null;
-    const s = nova ? TRE.novaSessao('Corrida') : U.copia(W.dias[dia].sessoes[idx]);
+  /* ---------- editor de sessão ----------
+     opc (biblioteca de treinos prontos): { sessao, titulo, salvar(s) } — edita uma sessão solta, sem semana nem dia. */
+  editar(dia, idx, opc) {
+    const W = SEMANA.W, nova = opc ? !opc.sessao : idx == null;
+    const s = opc ? (opc.sessao ? U.copia(opc.sessao) : TRE.novaSessao('Corrida')) : nova ? TRE.novaSessao('Corrida') : U.copia(W.dias[dia].sessoes[idx]);
     if (nova) s.etapas.push({ id: U.id(), etapa: 'Principal', reps: 1, dist: '', tempo: '', ritmo: '', zona: 'Z2', obs: '' });
     let diaAlvo = dia;
-    const reg = nova || SEMANA.ehModelo() ? null : REG.de(W.id, s.id), alunoDaSemana = SEMANA.ehModelo() ? null : DB.pega('alunos', W.alunoId);
+    const reg = opc || nova || SEMANA.ehModelo() ? null : REG.de(W.id, s.id), alunoDaSemana = opc || SEMANA.ehModelo() ? null : DB.pega('alunos', W.alunoId);
     const ritmosTxt = alunoDaSemana && alunoDaSemana.ritmos ? 'Ritmos de ' + U.esc(alunoDaSemana.nome.split(' ')[0]) + ': ' + Object.entries(alunoDaSemana.ritmos).filter(x => x[1]).map(([z, r]) => z + ' ' + r).join(' · ') + '. Ao escolher a zona, o ritmo é preenchido.' : '';
     const corpo = () => {
       const tipo = TRE.tipoDe(s.modalidade), v = TRE.sessao(s);
@@ -146,7 +147,7 @@ const SEMANA = {
         '<label class="campo"><span>Tipo de treino / título</span><input class="entrada" name="titulo" list="tipos-treino" value="' + U.esc(s.titulo) + '" placeholder="Ex.: Intervalado"></label>' +
         '<datalist id="tipos-treino">' + TRE.TIPOS_CORRIDA.map(t => '<option value="' + U.esc(t) + '">').join('') + '</datalist>' +
         UI.campo({ k: 'horario', t: 'Horário', tipo: 'time' }, s.horario) +
-        UI.campo({ k: 'dia', t: 'Dia', tipo: 'select', opcoes: TRE.DIAS.map(d => [d[0], d[1]]) }, diaAlvo) + '</div>' +
+        (opc ? '' : UI.campo({ k: 'dia', t: 'Dia', tipo: 'select', opcoes: TRE.DIAS.map(d => [d[0], d[1]]) }, diaAlvo)) + '</div>' +
         (tipo === 'etapas' ? SEMANA.htmlEtapas(s) : SEMANA.htmlExercicios(s)) +
         (tipo === 'etapas' && ritmosTxt ? '<p class="nota nota-ritmos">' + ritmosTxt + '</p>' : '') +
         (tipo === 'etapas' ? '<p class="nota" data-vol>Volume da sessão: <b>' + U.nf(v.km, 2) + ' km</b> · <b>' + U.tempo(v.seg) + '</b>. Preencha distância ou tempo; com o ritmo, o outro é estimado.</p>' : '') +
@@ -155,9 +156,10 @@ const SEMANA = {
     const lerTopo = j => { for (const k of ['titulo', 'horario', 'obs']) { const c = $('[name="' + k + '"]', j.el); if (c) s[k] = c.value; } const d = $('[name="dia"]', j.el); if (d) diaAlvo = d.value; };
     const redesenha = j => { lerTopo(j); $('.janela-corpo', j.el).innerHTML = corpo(); };
 
-    UI.janela(nova ? 'Nova sessão · ' + TRE.DIAS.find(d => d[0] === dia)[1] : 'Editar sessão', corpo(), {
+    UI.janela(opc ? opc.titulo : nova ? 'Nova sessão · ' + TRE.DIAS.find(d => d[0] === dia)[1] : 'Editar sessão', corpo(), {
       larga: true,
-      botoes: (nova ? [] : [['Excluir sessão', 'excluir', 'perigo-txt'], ['Duplicar', 'duplicar']]).concat([['Cancelar', 'fechar'], ['Salvar sessão', 'salvar', 'pri']]),
+      botoes: opc ? [['Cancelar', 'fechar'], ['Salvar treino', 'salvar', 'pri']]
+        : (nova ? [] : [['Excluir sessão', 'excluir', 'perigo-txt'], ['Duplicar', 'duplicar'], ['Salvar como treino pronto', 'pronto']]).concat([['Cancelar', 'fechar'], ['Salvar sessão', 'salvar', 'pri']]),
       aoAbrir: j => {
         j.el.addEventListener('change', e => {
           /* zona escolhida: preenche o ritmo do aluno para aquela zona */
@@ -198,6 +200,7 @@ const SEMANA = {
         salvar: j => {
           lerTopo(j);
           s.titulo = s.titulo.trim();
+          if (opc) { j.fechar(); opc.salvar(s); return; }
           const lista = W.dias[dia].sessoes;
           if (!nova) lista.splice(idx, 1);
           const destino = W.dias[diaAlvo].sessoes;
@@ -205,6 +208,7 @@ const SEMANA = {
           destino.sort((a, b) => (a.horario || '99').localeCompare(b.horario || '99'));
           SEMANA.salvar(); j.fechar(); SEMANA.pinta(); UI.aviso('Sessão salva.');
         },
+        pronto: j => { lerTopo(j); PRONTO.deSessao(U.copia(s), alunoDaSemana); },
         duplicar: j => { lerTopo(j); const c = U.copia(s); c.id = U.id(); W.dias[diaAlvo].sessoes.push(c); SEMANA.salvar(); j.fechar(); SEMANA.pinta(); UI.aviso('Sessão duplicada.'); },
         excluir: async j => { const reg = REG.de(W.id, s.id); if (!(await UI.confirma('Excluir esta sessão?' + (reg ? ' O aluno já registrou este treino; o registro também será apagado.' : ''), 'Excluir', true))) return; if (reg) DB.remove('registros', reg.id); W.dias[dia].sessoes.splice(idx, 1); SEMANA.salvar(); j.fechar(); SEMANA.pinta(); UI.aviso('Sessão excluída.'); }
       }
@@ -312,6 +316,7 @@ const SEMANA = {
       else if (a === 'imprimir') { SEMANA.salvar(); window.print(); }
       else if (a === 'excluir') { if (await UI.confirma('Excluir a semana "' + W.nome + '"?', 'Excluir', true)) { for (const r of REG.daSemana(W.id)) delete DB.dados.registros[r.id]; DB.remove('semanas', W.id); delete SEMANA.st.semanaId[W.alunoId]; Rotas.atualiza(); UI.aviso('Semana excluída.'); } }
       else if (a === 'add-sessao') SEMANA.editar(dia, null);
+      else if (a === 'add-pronto') PRONTO.escolher(dia);
       else if (a === 'sessao') SEMANA.editar(dia, +b.dataset.i);
       else if (a === 'copiar-dia') SEMANA.copiarDia(dia);
     });

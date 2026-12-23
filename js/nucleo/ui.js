@@ -96,13 +96,37 @@ const UI = {
     return '<div class="vazio"><div class="vazio-cubo"><img src="img/tcrun-cubo.png" alt=""></div><h3>' + U.esc(titulo) + '</h3><p>' + texto + '</p>' + acao + '</div>';
   },
 
-  /* seletor de aluno usado nas telas de plano e treino */
-  seletorAluno(idAtual, acao = 'trocar-aluno') {
-    const alunos = ACESSO.alunos().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-    return '<label class="campo seletor-aluno"><span>Aluno</span><select class="entrada" data-mudar="' + acao + '">' +
-      '<option value="">Escolha um aluno…</option>' +
-      alunos.map(a => '<option value="' + U.esc(a.id) + '"' + (a.id === idAtual ? ' selected' : '') + '>' + U.esc(a.nome) + '</option>').join('') +
-      '</select></label>';
+  /* ---------- níveis dos alunos (só treinador e administração veem; o aluno nunca vê o próprio nível) ---------- */
+  NIVEIS: ['Iniciante', 'Intermediário', 'Avançado'],
+  classeNivel(n) { return 'n-' + (U.norm(n).replace(/[^a-z]/g, '') || 'sem'); },
+  nivel(n) { return '<span class="tag-nivel ' + UI.classeNivel(n) + '">' + U.esc(n || 'Sem nível') + '</span>'; },
+
+  /* lista de alunos com caixas de marcar e botões para marcar um nível inteiro de uma vez */
+  checksAlunos(alunos, marcados = [], extra = () => '') {
+    const niveis = UI.NIVEIS.filter(n => alunos.some(a => a.nivel === n));
+    return '<div class="checks-wrap">' + (niveis.length > 1 || alunos.length > 3 ? '<div class="checks-rapido"><span>Marcar:</span>' +
+      niveis.map(n => '<button type="button" class="btn sm" data-sel-nivel="' + U.esc(n) + '">' + U.esc(n) + 's</button>').join('') +
+      '<button type="button" class="btn sm" data-sel-nivel="*">Todos</button><button type="button" class="btn sm" data-sel-nivel="-">Nenhum</button></div>' : '') +
+      '<div class="checks checks-alunos">' + alunos.map(a => '<label><input type="checkbox" value="' + U.esc(a.id) + '" data-nivel="' + U.esc(a.nivel || '') + '"' + (marcados.includes(a.id) ? ' checked' : '') + '> <span class="checks-nome">' + U.esc(a.nome) + extra(a) + '</span>' + UI.nivel(a.nivel) + '</label>').join('') + '</div></div>';
   },
 
+  /* seletor de aluno, com os alunos agrupados por nível */
+  seletorAluno(idAtual, acao = 'trocar-aluno') {
+    const alunos = ACESSO.alunos().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    const op = a => '<option value="' + U.esc(a.id) + '"' + (a.id === idAtual ? ' selected' : '') + '>' + U.esc(a.nome) + '</option>';
+    const grupos = UI.NIVEIS.map(n => [n, alunos.filter(a => a.nivel === n)]).concat([['Sem nível', alunos.filter(a => !UI.NIVEIS.includes(a.nivel))]]).filter(g => g[1].length);
+    return '<label class="campo seletor-aluno"><span>Aluno</span><select class="entrada" data-mudar="' + acao + '">' +
+      '<option value="">Escolha um aluno…</option>' +
+      (grupos.length > 1 ? grupos.map(([n, l]) => '<optgroup label="' + U.esc(n) + '">' + l.map(op).join('') + '</optgroup>').join('') : alunos.map(op).join('')) +
+      '</select></label>';
+  }
+
 };
+
+/* botões "Marcar: Iniciantes / Intermediários / Avançados / Todos / Nenhum" das listas de alunos */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sel-nivel]');
+  if (!b) return;
+  const n = b.dataset.selNivel, caixas = $$('.checks-alunos input', b.closest('.checks-wrap'));
+  for (const c of caixas) c.checked = n === '*' ? true : n === '-' ? false : c.dataset.nivel === n ? true : c.checked;
+});

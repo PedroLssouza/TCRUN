@@ -23,7 +23,7 @@ const EQUIPE = {
 
       '<section class="painel"><h2>Alunos sem <em>treinador</em></h2>' + (fila.length
         ? '<p class="mudo">Compraram pelo site ou foram cadastrados sem treinador. Escolha quem vai acompanhar cada um.</p><ul class="pessoas">' + fila.map(a => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="#aluno/' + encodeURIComponent(a.id) + '">' + U.esc(a.nome) + '</a><small>' +
-          U.esc([a.assinatura ? a.assinatura.nome + ' · desde ' + new Date(a.assinatura.desde).toLocaleDateString('pt-BR') : 'cadastro da equipe', a.objetivoTexto || '', a.nivel || ''].filter(Boolean).join(' · ')) + '</small></div>' +
+          U.esc([a.assinatura ? a.assinatura.nome + ' · desde ' + new Date(a.assinatura.desde).toLocaleDateString('pt-BR') : 'cadastro da equipe', a.objetivoTexto || ''].filter(Boolean).join(' · ')) + ' ' + UI.nivel(a.nivel) + '</small></div>' +
           '<select class="entrada seletor-curto" data-atribuir="' + U.esc(a.id) + '" aria-label="Treinador de ' + U.esc(a.nome) + '">' + EQUIPE.opcoesTreinador('') + '</select></li>').join('') + '</ul>'
         : '<p class="mudo">Todos os alunos têm treinador.</p>') + '</section>' +
 
@@ -36,8 +36,8 @@ const EQUIPE = {
           (m.id !== eu.id ? '<button type="button" class="btn sm' + (m.ativo === false ? '' : ' perigo-txt') + '" data-a="ativar-membro">' + (m.ativo === false ? 'Reativar' : 'Desativar') + '</button>' : '') + '</td></tr>';
       }).join('') + '</tbody></table></div><p class="nota">Ao desativar um treinador, os alunos dele voltam para "Alunos sem treinador".</p></section>' +
 
-      '<section class="painel"><h2>Todos os <em>alunos</em></h2>' + (alunos.length ? '<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Aluno</th><th>Treinador</th><th>Plano</th><th>Acesso ao app</th></tr></thead><tbody>' +
-        alunos.map(a => { const c = ACESSO.contaDoAluno(a.id); return '<tr><td><a href="#aluno/' + encodeURIComponent(a.id) + '">' + U.esc(a.nome) + '</a></td>' +
+      '<section class="painel"><h2>Todos os <em>alunos</em></h2>' + (alunos.length ? '<div class="tabela-rolagem"><table class="tabela"><thead><tr><th>Aluno</th><th>Nível</th><th>Treinador</th><th>Plano</th><th>Acesso ao app</th></tr></thead><tbody>' +
+        alunos.map(a => { const c = ACESSO.contaDoAluno(a.id); return '<tr><td><a href="#aluno/' + encodeURIComponent(a.id) + '">' + U.esc(a.nome) + '</a></td><td>' + UI.nivel(a.nivel) + '</td>' +
           '<td><select class="entrada seletor-curto" data-atribuir="' + U.esc(a.id) + '" aria-label="Treinador de ' + U.esc(a.nome) + '">' + EQUIPE.opcoesTreinador(EQUIPE.semTreinador(a) ? '' : a.treinadorId) + '</select></td>' +
           '<td>' + (a.assinatura ? U.esc(a.assinatura.nome) + ' <small>' + DINHEIRO(FIN.valor(a.assinatura)) + '/' + U.esc(a.assinatura.periodo) + (a.assinatura.status !== 'Ativa' ? ' · ' + U.esc(a.assinatura.status) : '') + '</small>' : '<span class="mudo">–</span>') + '</td>' +
           '<td>' + (c ? (c.ativo === false ? '<span class="selo alerta">desativado</span>' : '<span class="selo ok">' + U.esc(c.email) + '</span>') : '<span class="mudo">sem login</span>') + '</td></tr>'; }).join('') + '</tbody></table></div>'

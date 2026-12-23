@@ -47,7 +47,7 @@ Rotas.registra('inicio', {
     const numero = (n, titulo, sub, rota, botao, alerta) => '<section class="numero"><b class="' + (alerta && n ? 'alerta' : '') + '">' + n + '</b><h2>' + titulo + '</h2><p>' + sub + '</p>' +
       (botao ? '<a class="btn pri" href="#' + rota + '">' + botao + ' ' + seta + '</a>' : '') + '</section>';
 
-    const pessoa = (a, linha, href, botao) => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="' + href + '">' + U.esc(a.nome) + '</a><small>' + linha + '</small></div>' +
+    const pessoa = (a, linha, href, botao) => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="' + href + '">' + U.esc(a.nome) + '</a> ' + UI.nivel(a.nivel) + '<small>' + linha + '</small></div>' +
       '<a class="btn sm" href="' + href + '">' + botao + ' ' + seta + '</a></li>';
 
     /* ---------- retorno dos alunos ---------- */
@@ -105,7 +105,7 @@ Rotas.registra('inicio', {
           : '<p class="mudo">Todos os alunos têm treino nesta semana.</p>')) + '</section></div>' +
       '<div class="grade-inicio">' +
       '<section class="painel" id="atencao"><h2>Precisam de <em>atenção</em></h2>' + (atencao.length
-        ? '<ul class="pessoas">' + atencao.map(({ a, motivos }) => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="' + lnk('treino-semanal', a.id) + '">' + U.esc(a.nome) + '</a>' +
+        ? '<ul class="pessoas">' + atencao.map(({ a, motivos }) => '<li><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><a href="' + lnk('treino-semanal', a.id) + '">' + U.esc(a.nome) + '</a> ' + UI.nivel(a.nivel) +
           motivos.map(m => '<small class="motivo motivo-' + m[0] + '">' + U.esc(m[1]) + '</small>').join('') + '</div><a class="btn sm" href="' + lnk('treino-semanal', a.id) + '">Ver semana ' + seta + '</a></li>').join('') + '</ul>'
         : '<p class="mudo">Ninguém com dor, falta ou treino sem registro nos últimos dias.</p>') + '</section>' +
       '<section class="painel"><h2>Últimos <em>registros</em></h2>' + (ultimos.length

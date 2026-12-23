@@ -45,7 +45,7 @@ const MODELO = {
     const alunos = ACESSO.alunos().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
     if (!alunos.length) return UI.aviso('Cadastre um aluno primeiro.', 'info');
     const corpo = '<p>Cria a semana <b>' + U.esc(m.nome) + '</b> (' + U.esc(MODELO.resumo(m)) + ') para cada aluno marcado.</p>' +
-      '<div class="checks checks-alunos">' + alunos.map(a => '<label><input type="checkbox" value="' + U.esc(a.id) + '"' + (preSel.includes(a.id) ? ' checked' : '') + '> ' + U.esc(a.nome) + (a.ritmos ? ' <small class="mudo">· com ritmos</small>' : '') + '</label>').join('') + '</div>' +
+      UI.checksAlunos(alunos, preSel, a => a.ritmos ? ' <small class="mudo">· com ritmos</small>' : '') +
       '<div class="form"><label class="campo larga"><span>Quando</span><select class="entrada" name="quando"><option value="proxima">Na próxima semana livre de cada aluno</option><option value="data">Numa semana escolhida</option></select></label>' +
       '<label class="campo" data-qual hidden><span>Semana de (segunda-feira)</span><input class="entrada" type="date" name="inicio" value="' + TRE.segunda() + '"></label></div>' +
       '<p class="nota">Etapas com zona recebem o ritmo de cada aluno, se ele tiver ritmos cadastrados na ficha.</p>';
@@ -72,10 +72,16 @@ const MODELO = {
     });
   },
 
+  /* abas da biblioteca: semanas prontas e treinos prontos (sessões soltas) */
+  abas(atual) {
+    return '<div class="abas biblioteca-abas" role="tablist"><a role="tab" class="aba' + (atual === 'semanas' ? ' ativa' : '') + '" aria-selected="' + (atual === 'semanas') + '" href="#modelos">Semanas prontas</a>' +
+      '<a role="tab" class="aba' + (atual === 'treinos' ? ' ativa' : '') + '" aria-selected="' + (atual === 'treinos') + '" href="#treinos-prontos">Treinos prontos</a></div>';
+  },
+
   /* ---------- biblioteca ---------- */
   lista(el) {
     const ms = MODELO.todos();
-    el.innerHTML = UI.cabecalho('Modelos de', 'semana', 'Semanas prontas para aplicar a qualquer aluno. Toda a equipe usa a mesma biblioteca.', '<button type="button" class="btn pri" data-m="novo">+ Novo modelo</button>') +
+    el.innerHTML = UI.cabecalho('Modelos de', 'semana', 'Semanas prontas para aplicar a qualquer aluno. Toda a equipe usa a mesma biblioteca.', '<button type="button" class="btn pri" data-m="novo">+ Novo modelo</button>') + MODELO.abas('semanas') +
       (ms.length ? '<div class="grade-modelos">' + ms.map(m => {
         const t = TRE.semana(m);
         return '<article class="painel modelo-cartao"><div class="painel-topo"><h2>' + U.esc(m.nome) + '</h2>' + (m.nivel ? '<span class="selo">' + U.esc(m.nivel) + '</span>' : '') + '</div>' +

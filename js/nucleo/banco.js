@@ -6,7 +6,7 @@
 
 const DB = {
   CHAVE: 'tcrun.dados.v1',
-  COLECOES: ['alunos', 'semanas', 'usuarios', 'registros', 'provas', 'modelos', 'cobrancas', 'despesas', 'precos'],
+  COLECOES: ['alunos', 'semanas', 'usuarios', 'registros', 'provas', 'modelos', 'cobrancas', 'despesas', 'precos', 'treinos'],
   dados: {},
   ouvintes: new Set(),
 

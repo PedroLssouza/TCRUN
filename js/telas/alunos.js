@@ -8,7 +8,7 @@ const ALUNOS = {
     { k: 'nasc', t: 'Data de nascimento', tipo: 'date' },
     { k: 'peso', t: 'Peso (kg)', tipo: 'number', passo: '0.1', min: 0 },
     { k: 'altura', t: 'Altura (cm)', tipo: 'number', passo: '1', min: 0 },
-    { k: 'nivel', t: 'Nível na corrida', tipo: 'select', opcoes: ['Iniciante', 'Intermediário', 'Avançado'] },
+    { k: 'nivel', t: 'Nível na corrida', tipo: 'select', opcoes: UI.NIVEIS, dica: 'Organiza os alunos para a equipe. O aluno não vê o próprio nível.' },
     { k: 'provaAlvo', t: 'Prova alvo', ph: 'Ex.: 21 km · Meia de São Luís', larga: true },
     { k: 'email', t: 'E-mail', tipo: 'email' },
     { k: 'celular', t: 'Celular', tipo: 'tel' },
@@ -65,15 +65,17 @@ const ALUNOS = {
 
   /* ---------- lista ---------- */
   lista(el) {
-    const st = ALUNOS.st || (ALUNOS.st = { busca: '' });
+    const st = ALUNOS.st || (ALUNOS.st = { busca: '', nivel: '' });
     const todos = ALUNOS.ordenados();
     el.innerHTML = UI.cabecalho('Alunos', 'da assessoria', U.nf(todos.length) + ' cadastrado(s)', '<button type="button" class="btn pri" data-a="novo">+ Novo aluno</button>') +
-      (todos.length ? '<div class="filtros"><input class="entrada busca" type="search" placeholder="Buscar aluno pelo nome" value="' + U.esc(st.busca) + '" data-busca aria-label="Buscar aluno"></div><div class="grade-alunos" data-lista></div>'
+      (todos.length ? '<div class="filtros"><input class="entrada busca" type="search" placeholder="Buscar aluno pelo nome" value="' + U.esc(st.busca) + '" data-busca aria-label="Buscar aluno">' +
+        '<div class="filtro-nivel" role="group" aria-label="Filtrar por nível">' + [['', 'Todos', todos.length]].concat(UI.NIVEIS.map(n => [n, n, todos.filter(a => a.nivel === n).length]), [['sem', 'Sem nível', todos.filter(a => !UI.NIVEIS.includes(a.nivel)).length]])
+          .filter(([v, , n]) => v !== 'sem' || n).map(([v, t, n]) => '<button type="button" class="btn sm' + (st.nivel === v ? ' pri' : '') + '" data-nivel-filtro="' + U.esc(v) + '">' + U.esc(t) + ' <small>' + n + '</small></button>').join('') + '</div></div><div class="grade-alunos" data-lista></div>'
         : UI.vazio('Nenhum aluno ainda', 'Cadastre o primeiro aluno para montar o treino da semana.', '<button type="button" class="btn pri" data-a="novo">+ Cadastrar aluno</button>'));
     const pinta = () => {
       const box = $('[data-lista]', el);
       if (!box) return;
-      const lista = todos.filter(a => U.norm(a.nome).includes(U.norm(st.busca)));
+      const lista = todos.filter(a => U.norm(a.nome).includes(U.norm(st.busca)) && (!st.nivel || (st.nivel === 'sem' ? !UI.NIVEIS.includes(a.nivel) : a.nivel === st.nivel)));
       box.innerHTML = lista.length ? lista.map(ALUNOS.cartao).join('') : '<p class="mudo">Nenhum aluno encontrado.</p>';
     };
     pinta();
@@ -81,6 +83,8 @@ const ALUNOS = {
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-a]');
       if (b && b.dataset.a === 'novo') ALUNOS.editar(null, r => Rotas.vai('aluno', r.id));
+      const f = e.target.closest('[data-nivel-filtro]');
+      if (f) { st.nivel = f.dataset.nivelFiltro; Rotas.atualiza(); }
     });
   },
 
@@ -88,8 +92,8 @@ const ALUNOS = {
     const semanas = DB.todos('semanas').filter(s => s.alunoId === a.id).length;
     const id = U.idade(a.nasc), admin = CONTA.papel() === 'admin', semTr = !a.treinadorId || !DB.pega('usuarios', a.treinadorId);
     return '<a class="cartao-aluno" href="#aluno/' + encodeURIComponent(a.id) + '"><span class="avatar">' + U.esc(U.iniciais(a.nome)) + '</span><div><b>' + U.esc(a.nome) + '</b>' +
-      '<small>' + [id != null ? id + ' anos' : '', a.peso ? U.nf(a.peso, 1) + ' kg' : '', a.nivel || ''].filter(Boolean).map(U.esc).join(' · ') + '</small>' +
-      '<span class="selos"><span class="selo ' + (semanas ? 'ok' : '') + '">' + semanas + ' semana(s)</span>' +
+      '<small>' + [id != null ? id + ' anos' : '', a.peso ? U.nf(a.peso, 1) + ' kg' : '', a.provaAlvo || ''].filter(Boolean).map(U.esc).join(' · ') + '</small>' +
+      '<span class="selos">' + UI.nivel(a.nivel) + '<span class="selo ' + (semanas ? 'ok' : '') + '">' + semanas + ' semana(s)</span>' +
       (admin ? '<span class="selo' + (semTr ? ' alerta' : '') + '">' + U.esc(semTr ? 'sem treinador' : ACESSO.nomeTreinador(a.treinadorId)) + '</span>' : '') + '</span></div></a>';
   },
 
@@ -107,18 +111,23 @@ const ALUNOS = {
     const semanas = DB.todos('semanas').filter(s => s.alunoId === id);
     const imc = a.peso && a.altura ? a.peso / Math.pow(a.altura / 100, 2) : null;
     el.innerHTML = '<a class="voltar" href="#alunos">‹ Alunos</a>' +
-      UI.cabecalho(...ALUNOS.tituloNome(a.nome), [id_ != null ? id_ + ' anos' : '', a.sexo === 'M' ? 'Masculino' : 'Feminino', a.nivel, a.provaAlvo, CONTA.papel() === 'admin' ? 'Treinador: ' + ACESSO.nomeTreinador(a.treinadorId) : ''].filter(Boolean).map(U.esc).join(' · '),
+      UI.cabecalho(...ALUNOS.tituloNome(a.nome), [id_ != null ? id_ + ' anos' : '', a.sexo === 'M' ? 'Masculino' : 'Feminino', a.provaAlvo, CONTA.papel() === 'admin' ? 'Treinador: ' + ACESSO.nomeTreinador(a.treinadorId) : ''].filter(Boolean).map(U.esc).join(' · ') + ' ' + UI.nivel(a.nivel),
         '<button type="button" class="btn" data-a="editar">Editar</button><button type="button" class="btn perigo-txt" data-a="excluir">Excluir</button>') +
       '<div class="grade-2">' +
       '<section class="painel"><h2>Dados do <em>corredor</em></h2><dl class="dados">' +
       '<dt>Peso</dt><dd>' + (a.peso ? U.nf(a.peso, 1) + ' kg' : '–') + '</dd><dt>Altura</dt><dd>' + (a.altura ? U.nf(a.altura) + ' cm' : '–') + '</dd>' +
-      '<dt>IMC</dt><dd>' + (imc ? U.nf(imc, 1) : '–') + '</dd><dt>Nível</dt><dd>' + U.esc(a.nivel || '–') + '</dd><dt>Prova alvo</dt><dd>' + U.esc(a.provaAlvo || '–') + '</dd>' +
+      '<dt>IMC</dt><dd>' + (imc ? U.nf(imc, 1) : '–') + '</dd><dt>Nível</dt><dd><select class="entrada seletor-nivel ' + UI.classeNivel(a.nivel) + '" data-trocar-nivel aria-label="Nível do aluno">' + (UI.NIVEIS.includes(a.nivel) ? '' : '<option value="">Sem nível</option>') + UI.NIVEIS.map(n => '<option' + (n === a.nivel ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></dd><dt>Prova alvo</dt><dd>' + U.esc(a.provaAlvo || '–') + '</dd>' +
       '<dt>Contato</dt><dd>' + U.esc([a.celular, a.email].filter(Boolean).join(' · ') || '–') + '</dd></dl></section>' +
       '<section class="painel"><div class="painel-topo"><h2>Treino da <em>semana</em></h2><a class="btn sm" href="#treino-semanal/' + encodeURIComponent(id) + '">Abrir</a></div>' +
       (semanas.length ? '<ul class="lista-simples">' + SEMANA.semanasDo(id).slice(-5).reverse().map(s => { const t = TRE.semana(s); return '<li><a href="#treino-semanal/' + encodeURIComponent(id) + '">' + U.esc(s.nome) + '</a><span>' + (s.inicio ? TRE.faixa(s.inicio) + ' · ' : '') + U.nf(t.km, 1) + ' km · ' + t.diasTreino + ' dias de treino</span></li>'; }).join('') + '</ul>' : '<p class="mudo">Nenhuma semana ainda.</p>') + '</section>' +
       '</div>' + ALUNOS.htmlRitmos(a) +
       '<h2 class="secao-ficha">Histórico e <em>evolução</em></h2>' + EVOL.html(a) + ALUNOS.htmlAcesso(a) + (a.obs ? '<section class="painel"><h2>Observações</h2><p class="pre">' + U.esc(a.obs) + '</p></section>' : '');
     EVOL.eventos(el, a);
+    el.addEventListener('change', e => {
+      if (!e.target.matches('[data-trocar-nivel]')) return;
+      DB.salva('alunos', { ...DB.pega('alunos', a.id), nivel: e.target.value });
+      UI.aviso(a.nome + ' agora está como ' + e.target.value + '.'); Rotas.atualiza();
+    });
     el.addEventListener('click', e => {
       const b = e.target.closest('[data-a]');
       if (!b) return;

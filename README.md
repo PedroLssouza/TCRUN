@@ -56,6 +56,27 @@ Os planos e os preços ficam em `js/dados/planos.js`. **Os valores atuais são e
   - corrida, caminhada, ciclismo e natação têm etapas (repetições, distância, tempo, ritmo e zona);
   - fortalecimento, musculação e mobilidade têm exercícios (séries, repetições, carga e descanso).
 - A semana mostra os km e o tempo totais. Dá para copiar dias, duplicar semanas, copiar para outro aluno e imprimir ou salvar em PDF.
+- Cada dia tem **+ Sessão** (montar à mão) e **+ Treino pronto** (escolher da biblioteca).
+
+### Treinos prontos
+- Biblioteca de sessões em Modelos › Treinos prontos, com 23 treinos da TCRUN:
+  - corre e caminha, rodagens, intervalados, tempo run, fartlek, progressivo, subidas e longões;
+  - fortalecimento, core, educativos e mobilidade.
+- Filtros por nível (iniciante, intermediário, avançado), por tipo (corrida e cardio, força e mobilidade) e busca por nome.
+- **+ Treino pronto** no dia do aluno abre a biblioteca já filtrada no nível dele. As etapas guardam só a zona, e cada aluno recebe o próprio ritmo.
+- **Colocar em alunos**: põe o mesmo treino no dia escolhido de vários alunos de uma vez (ex.: treino coletivo de sábado). Se o aluno não tiver semana nesse dia, ela é criada.
+- **Salvar como treino pronto**, no editor de qualquer sessão, guarda o treino na biblioteca da equipe.
+- Os treinos da TCRUN não mudam: use "Duplicar e editar" para ter uma versão sua. Os treinos da equipe só podem ser editados por quem os criou ou pela administração.
+
+### Níveis dos alunos
+- Cada aluno tem um nível: **Iniciante**, **Intermediário** ou **Avançado**, mostrado como etiqueta colorida para o treinador e a administração.
+- **O aluno não vê o próprio nível** em nenhuma tela.
+- Onde aparece:
+  - na lista de alunos, com filtro por nível;
+  - na ficha, onde o nível pode ser trocado na hora;
+  - no Início e na Equipe;
+  - no seletor de aluno, agrupado por nível.
+- Ao aplicar um modelo, colocar um treino pronto ou marcar uma prova, os botões "Marcar: Iniciantes / Intermediários / Avançados" selecionam um grupo inteiro de uma vez.
 
 ### Registro do treino (planejado x realizado)
 - **O aluno** toca no treino de hoje, ou de um dia que já passou, e conta como foi:
@@ -175,7 +196,7 @@ css/          base.css (marca e estrutura) · componentes.css · aurum.css (visu
 js/nucleo/    util.js · banco.js (onde os dados são salvos) · sessao.js (contas, login e quem vê o quê) · ui.js · rotas.js
 js/dados/     exemplo.js (aluna de exemplo) · planos.js (planos padrão; os editados ficam no banco)
 js/calculos/  treino.js (volume, datas e ritmos por zona) · registro.js (treino feito)
-js/telas/     inicio · alunos · treino-semanal · modelos · provas · evolucao · equipe · financeiro · dados · meu-treino (área do aluno)
+js/telas/     inicio · alunos · treino-semanal · modelos · treinos (treinos prontos) · provas · evolucao · equipe · financeiro · dados · meu-treino (área do aluno)
 js/app.js     menu e inicialização
 ```
 Os cálculos ficam separados das telas. Quando chegar a hora do servidor, só `banco.js` e `sessao.js` precisam mudar.

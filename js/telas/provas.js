@@ -35,7 +35,7 @@ const PROVA = {
       UI.campo({ k: 'meta', t: 'Tempo alvo', ph: 'ex.: 1:55:00 (opcional)' }, p.meta) +
       UI.campo({ k: 'local', t: 'Local / largada', larga: true, ph: 'ex.: Av. Litorânea' }, p.local) +
       UI.campo({ k: 'obs', t: 'Recado para o aluno', tipo: 'textarea', larga: true, linhas: 2, ph: 'Estratégia, retirada do kit, alimentação no dia…' }, p.obs) + '</div>' +
-      (nova ? '<h3 class="rotulo-campos">Para quais alunos?</h3><div class="checks checks-alunos">' + alunos.map(a => '<label><input type="checkbox" value="' + U.esc(a.id) + '"' + (a.id === alunoFixo ? ' checked' : '') + '> ' + U.esc(a.nome) + '</label>').join('') + '</div>' +
+      (nova ? '<h3 class="rotulo-campos">Para quais alunos?</h3>' + UI.checksAlunos(alunos, [alunoFixo]) +
         '<p class="nota">Cada aluno marcado recebe um aviso no app na próxima vez que entrar.</p>' : '<p class="nota">Se mudar a data, o nome ou a distância, o aluno recebe um aviso no app.</p>');
     UI.janela(nova ? 'Marcar prova' : 'Editar prova', corpo, {
       larga: true,
