@@ -68,7 +68,8 @@
       '<figcaption><span class="avatar-h">' + U.esc(U.iniciais(d.nome)) + '</span><span><b>' + U.esc(d.nome) + '</b><small>' + U.esc([d.desde ? 'Aluno desde ' + d.desde : '', d.modalidade || ''].filter(Boolean).join(' · ')) + '</small></span></figcaption></figure>').join('');
   }
   if (u) {
-    $('#acoes-topo').innerHTML = '<a class="btn pri" href="app.html">Abrir o app ' + seta + '</a>';
+    $$('#acoes-topo > a').forEach(x => x.remove());
+    $('#acoes-topo').insertAdjacentHTML('beforeend', '<a class="btn pri" href="app.html">Abrir o app ' + seta + '</a>');
   }
 
   /* faixa que corre: duas metades iguais, cada uma mais larga que a tela, para o laço não deixar vazio em telas largas */

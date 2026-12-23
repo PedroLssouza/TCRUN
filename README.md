@@ -146,6 +146,7 @@ Nova página inicial com as cores e a logo da TCRUN, organizada em seções long
 - **Locais e horários**: ficam em `js/dados/locais.js`. Os pontos de hoje são **exemplos**. Troque pelos reais e mude `EXEMPLO` para `false`, para tirar o aviso do site.
 - **Treino online para todo o Brasil**: aba própria na seção de locais.
 - **Histórias**: o aluno escreve o depoimento em *Minha conta* e autoriza o uso. Ele só aparece no site depois que a administração aprova em *Equipe*, com o primeiro nome e a inicial do sobrenome. Nada é inventado: sem depoimento aprovado, a seção fica escondida.
+- **Tema claro e escuro**: botão de sol/lua no topo do site, da página de entrar e da compra. O escuro é o padrão da marca; a escolha do visitante fica salva no navegador (`js/site/tema.js`).
 - **Fotos**: os blocos gráficos (chevrons, números de prova, rota) podem ser trocados por fotos reais dos treinos.
 
 ### Dados de exemplo
