@@ -185,3 +185,4 @@
 @media (max-width: 480px) { .h-rodape-grade { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) { .h-hero-fundo i, .h-mapa span::before { animation: none !important; } .h-plano:hover, .h-local:hover { transform: none; } }
+@media (max-width: 520px) { .h-abas { display: flex; border-radius: 16px; } .h-abas [role=tab] { flex: 1 1 100%; border-radius: 12px; } }
