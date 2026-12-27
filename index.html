@@ -31,11 +31,11 @@
 <main id="conteudo">
   <!-- 1. abertura -->
   <section class="h-hero" aria-labelledby="h-hero">
+    <div class="h-hero-foto" aria-hidden="true"><img src="img/fotos/equipe-completa.jpg" alt="" fetchpriority="high"></div>
     <div class="h-hero-fundo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="h-hero-txt">
       <span class="h-pill"><span class="h-ponto"></span>São Luís · presencial &nbsp;|&nbsp; Brasil inteiro · online</span>
       <h1 id="h-hero">Seu treino.<br>Sua corrida.<br><span class="h-amarelo">Com a gente,<br>de onde você estiver.</span></h1>
-      <p class="h-lead">Planilha individual, treinador de verdade e o treino do dia no app.</p>
       <div class="s-botoes"><a class="btn pri lg" href="#planos">Quero correr com a TCRUN <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn lg" href="#como">Como funciona</a></div>
     </div>
     <ul class="h-fatos" aria-label="O que você recebe">
@@ -50,24 +50,26 @@
 
   <!-- 2. quem corre aqui -->
   <section class="h-sec h-quem" aria-labelledby="h-quem">
-    <div class="rv">
-      <span class="h-olho">Quem corre com a gente</span>
-      <h2 id="h-quem" class="h-titulo">Do primeiro quilômetro<br>à <span class="h-amarelo">linha de chegada.</span></h2>
-      <div class="h-mosaico" aria-hidden="true">
-        <div class="h-tile t-escuro"><b>0</b><span>km · do zero</span></div>
-        <div class="h-tile t-amarelo"><b>5K</b><span>primeira prova</span></div>
-        <div class="h-tile t-chevron"></div>
-        <div class="h-tile t-escuro"><b>10K</b><span>baixar o tempo</span></div>
+    <div class="h-constela">
+      <figure class="h-card-foto f1"><img src="img/fotos/atleta-vibrando.jpg" alt="Atleta da TCRUN comemorando durante a prova" loading="lazy"></figure>
+      <figure class="h-card-foto f2"><img src="img/fotos/grupo-noite.jpg" alt="Grande grupo da TCRUN reunido na rua, à noite" loading="lazy"></figure>
+      <figure class="h-card-foto f3"><img src="img/fotos/atleta-rio.jpg" alt="Atleta da TCRUN em passada forte numa prova de rua" loading="lazy"></figure>
+      <figure class="h-card-foto f4"><img src="img/fotos/grupo-rangedor.jpg" alt="Turma da TCRUN reunida no Parque do Rangedor" loading="lazy"></figure>
+      <div class="h-constela-txt rv">
+        <span class="h-olho">Quem corre com a gente</span>
+        <h2 id="h-quem" class="h-titulo">Do primeiro quilômetro<br>à <span class="h-amarelo">linha de chegada.</span></h2>
+        <p class="h-texto">Pra quem <b>nunca correu</b>, pra quem <b>parou</b> e quer voltar, pra quem <b>corre sozinho</b> e quer método.</p>
       </div>
-      <p class="h-frase">Pra quem <b>nunca correu</b>, pra quem <b>parou</b> e quer voltar, pra quem <b>corre sozinho</b> e quer método.</p>
-      <div class="h-mosaico" aria-hidden="true">
-        <div class="h-tile t-linha"><b>21K</b><span>meia maratona</span></div>
-        <div class="h-tile t-escuro t-rota"></div>
-        <div class="h-tile t-amarelo"><b>42K</b><span>a primeira maratona</span></div>
-        <div class="h-tile t-escuro"><b>Z1–Z5</b><span>ritmos por zona</span></div>
+    </div>
+
+    <div class="h-split h-meta rv">
+      <div>
+        <span class="h-olho">Do 5K à maratona</span>
+        <p class="h-frase">E pra quem quer <b>baixar o tempo</b> dos 10 km, encarar a <b>primeira meia</b> ou chegar inteiro na <b>maratona</b>.</p>
+        <div class="h-numero"><b>42K</b><span>cada fase com a planilha certa, do primeiro 5K à maratona</span></div>
+        <a class="btn pri lg" href="#perfil">Qual é o seu momento?</a>
       </div>
-      <p class="h-frase">E pra quem quer <b>baixar o tempo</b> dos 10 km, encarar a <b>primeira meia</b> ou chegar inteiro na <b>maratona</b>.</p>
-      <a class="btn pri lg" href="#perfil">Qual é o seu momento?</a>
+      <figure class="h-card-foto h-card-alto"><img src="img/fotos/atleta-tunel.jpg" alt="Atleta da TCRUN correndo forte dentro de um túnel, durante a prova" loading="lazy"></figure>
     </div>
   </section>
 
@@ -122,11 +124,14 @@
         </ul>
         <a class="btn pri lg" href="#planos">Quero me preparar</a>
       </div>
+      <div class="h-prova-arte">
+      <figure class="h-prova-foto"><img src="img/fotos/equipe-tenda.jpg" alt="Equipe da TCRUN com as medalhas, em frente à tenda da assessoria depois da prova" loading="lazy"></figure>
       <div class="h-peito" aria-hidden="true">
         <div class="h-peito-topo"><span>TCRUN</span><span>21K</span></div>
         <b>2026</b>
         <div class="h-peito-pe"><span>Meia maratona</span><span>Largada 05:30</span></div>
         <i></i><i></i><i></i><i></i>
+      </div>
       </div>
     </div>
   </section>
@@ -205,6 +210,7 @@
 
   <!-- 11. fechamento -->
   <section class="s-fim h-fim">
+    <div class="h-fim-foto" aria-hidden="true"><img src="img/fotos/grupo-praia-pose.jpg" alt="" loading="lazy"></div>
     <div class="rv">
       <div class="s-cubo"><img src="img/tcrun-cubo.png" alt=""></div>
       <h2>Bora pro próximo treino?<br>Ele <span class="destaque">começa aqui.</span></h2>
